@@ -1,0 +1,2200 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#007E7A">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>REO-Reunião de Estratégia-Operacional-COI</title>
+<link rel="icon" type="image/png" href="icon-192.png">
+<style>
+  :root{
+    --teal:#007E7A; --band:#E6F2F1; --green:#00B050; --red:#FF0000; --orange:#E6F2F1; --cyan:#F7F7F7;
+    --bg:#FFFFFF; --text:#272833; --line:#E6E7E8; --field:#FFFFFF; --sub:#F7F7F7; --err:#C31212; --nao:#FCE4E4;
+    box-sizing:border-box;
+    padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+    padding-left:env(safe-area-inset-left,0px); padding-right:env(safe-area-inset-right,0px);
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){ --bg:#0B1314; --text:#F5FAFA; --line:#32393A; --field:#1A2122; --sub:#262D2E; --err:#FF8A95; }
+  }
+  :root[data-theme="dark"]{ --bg:#0B1314; --text:#F5FAFA; --line:#32393A; --field:#1A2122; --sub:#262D2E; --err:#FF8A95; }
+  *{box-sizing:border-box}
+  html{scroll-padding-top:env(safe-area-inset-top,0px)}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:'Vale Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:14px;line-height:1.3}
+  .page{max-width:1700px;margin:0 auto;padding:12px}
+  .top{background:var(--teal);color:#fff;text-align:center;padding:14px 12px;border-radius:4px}
+  .top h1{margin:0;font-size:20px;font-weight:700;letter-spacing:0}
+  .top p{margin:4px 0 0;font-size:12px;opacity:.9}
+
+  .import{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;background:var(--sub);border:2px dashed var(--teal);border-radius:4px;padding:10px 12px;margin:12px 0}
+  .import.over{background:var(--band)}
+  .import strong{display:block;font-size:14px}
+  .import small{display:block;font-size:12px;opacity:.85;margin-top:2px}
+  .actions{display:flex;gap:8px;flex-wrap:wrap}
+  .btn{display:inline-block;min-height:50px;padding:12px 24px;border:2px solid var(--teal);background:var(--teal);color:#FFFFFF;border-radius:9999px;cursor:pointer;font:inherit;font-size:16px;font-weight:700;text-align:center;line-height:1.5}
+  .btn:hover{background:#0053F0;border-color:#0053F0}
+  .btn:focus-visible{outline:none;box-shadow:0 0 0 2px #FFFFFF,0 0 0 4px rgb(128,172,255)}
+  .btn:disabled{opacity:.4;cursor:not-allowed}
+  .btn.alt{background:var(--field);color:var(--teal);border-radius:20px}
+  .btn.alt:hover{background:var(--field);color:#272833;border-color:#CDCED9}
+  .status{grid-column:1 / -1;font-size:12px;margin:0}
+  .status.err{color:var(--err);font-weight:700}
+  .status.ok{color:var(--teal);font-weight:700}
+
+  .tabs{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 6px}
+  .tabs button{flex:1 1 140px;padding:10px;border:2px solid var(--teal);background:var(--bg);color:var(--teal);border-radius:9999px;cursor:pointer;font:inherit;font-weight:700}
+  .tabs button[aria-selected="true"]{background:var(--teal);color:#fff}
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]) .tabs button{color:#00928E;border-color:#00928E}
+    :root:not([data-theme="light"]) .tabs button[aria-selected="true"]{background:#00928E;color:#0B0B0C}
+  }
+  :root[data-theme="dark"] .tabs button{color:#00928E;border-color:#00928E}
+  :root[data-theme="dark"] .tabs button[aria-selected="true"]{background:#00928E;color:#0B0B0C}
+  .toolbar{display:flex;gap:8px;padding:6px 0;flex-wrap:wrap;align-items:center}
+
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin-bottom:12px}
+  .card{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;display:flex;flex-direction:column;gap:4px}
+  .card.o{background:#E6F2F1;color:#272833;border-color:#007E7A}
+  .card.r{background:var(--nao);color:#272833;border-color:var(--red)}
+  .card span{font-size:11px;text-transform:uppercase;letter-spacing:.3px;opacity:.85}
+  .card strong{font-size:18px;font-variant-numeric:tabular-nums}
+  .card input{font:inherit;font-size:16px;font-weight:700;padding:4px;border:1px solid var(--line);border-radius:4px;background:var(--field);color:var(--text);width:100%}
+
+  .panel{margin-bottom:14px}
+  .band{background:var(--teal);color:#FFFFFF;font-weight:700;text-align:center;padding:7px;border:1px solid var(--line);font-size:14px}
+  .wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-top:0}
+  table{border-collapse:collapse;width:auto}
+  .full{width:100%}
+  th,td{border:1px solid var(--line);padding:3px 5px;white-space:nowrap;vertical-align:middle}
+  thead th{background:var(--teal);color:#fff;font-weight:700;text-align:center;font-size:12px}
+  .grp td{font-weight:700;text-align:center;padding:6px;color:#272833}
+  .grp.g td{background:var(--green)}
+  .grp.r td{background:var(--red);color:#fff}
+  .ac{font-weight:700;text-align:center}
+  .ac.g{background:var(--green);color:#272833}
+  .ac.rk{background:var(--red);color:#fff}
+  tr.nao td{background:var(--nao);color:#272833}
+  tr.nao td.ac{background:var(--red);color:#fff}
+  tr.media td{font-weight:700;background:#E6F2F1;color:#272833}
+  .ed{font:inherit;font-size:13px;background:var(--field);color:var(--text);border:1px solid var(--line);border-radius:3px;padding:3px 6px;min-width:0}
+  input[type=number].ed{-moz-appearance:textfield;appearance:textfield}
+  input[type=number].ed::-webkit-inner-spin-button,input[type=number].ed::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+  .ed:focus{outline:2px solid var(--teal);outline-offset:0}
+  .ed.num{text-align:right}
+  select.prg{font-weight:700;text-align:center}
+  select.prg.yes{background:var(--green);color:#fff;border-color:var(--green)}
+  select.prg.nao{background:var(--red);color:#fff;border-color:var(--red)}
+  .calc{background:var(--sub);text-align:right;font-variant-numeric:tabular-nums}
+  .taxa{background:var(--orange);color:#272833;font-weight:700;text-align:center}
+  .del{border:1px solid var(--line);background:var(--field);color:var(--text);border-radius:3px;cursor:pointer;padding:0 7px;font:inherit}
+
+  .sum th,.sum td,.dest th,.dest td,.bands th,.bands td{text-align:center;font-variant-numeric:tabular-nums}
+  .sum tr.o th,.sum tr.o td{background:var(--orange);color:#272833;font-weight:700}
+  .sum tr.c th,.sum tr.c td{background:var(--cyan);color:#272833;font-weight:700}
+  .sum td{background:var(--field);color:var(--text)}
+  .dest td.num{text-align:right}
+  .kpi td{font-weight:700}
+  .kpi td.orange{background:var(--orange);color:#272833}
+  .bands input.ed{width:110px;text-align:right}
+  .bands input.lbl{width:170px;text-align:left}
+  .note{font-size:12px;opacity:.8;margin:6px 2px}
+  .empty{padding:10px;text-align:center;opacity:.7}
+
+  /* ---------- modo apresentação (slide 16:9) ---------- */
+  .sl{width:1920px;height:1080px;background:#FFFFFF;color:#272833;font-family:'Vale Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;box-sizing:border-box;padding:26px 34px;display:flex;flex-direction:column;gap:14px;overflow:hidden;position:relative}
+  .sl *{box-sizing:border-box}
+  .sl .s-top{background:#007E7A;color:#fff;height:78px;border-radius:6px;display:flex;align-items:center;justify-content:space-between;padding:0 26px;flex:0 0 auto}
+  .sl .s-top h1{margin:0;font-size:34px;letter-spacing:.3px}
+  .sl .s-top .s-date{font-size:20px}
+  .sl .s-kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;flex:0 0 auto}
+  .sl .k{border:2px solid #E6E7E8;border-radius:8px;padding:10px 14px;background:#F7F7F7}
+  .sl .k.o{background:#E6F2F1}
+  .sl .k.c{background:#F7F7F7}
+  .sl .k.r{background:#FCE4E4;border-color:#FF0000}
+  .sl .k span{display:block;font-size:14px;text-transform:uppercase;letter-spacing:.3px}
+  .sl .k strong{display:block;font-size:34px;margin-top:4px;font-variant-numeric:tabular-nums}
+  .sl .k em{font-style:normal;font-size:14px}
+  .sl .s-grid{flex:1 1 auto;min-height:0;overflow:hidden}
+  .sl table{border-collapse:collapse;width:100%;font-size:14px}
+  .sl th,.sl td{border:1px solid #E6E7E8;padding:3px 5px;white-space:nowrap;text-align:center;color:#272833}
+  .sl .s-grid table{font-size:18px}
+  .sl .s-grid tbody tr:not(.grp) td{padding:8px 6px}
+  .sl .s-grid.compact table{font-size:16px}
+  .sl .s-grid.compact tbody tr:not(.grp) td{padding:4px 5px}
+  .sl .s-grid.tight table{font-size:13px}
+  .sl .s-grid.tight tbody tr:not(.grp) td{padding:2px 4px}
+  .sl .s-grid th,.sl .s-grid td{padding:6px 6px}
+  .sl .s-grid thead th{font-size:15px}
+  .sl thead th{background:#007E7A;color:#fff;font-size:13px}
+  .sl .grp td{font-weight:700;padding:4px;height:auto}
+  .sl .grp.g td{background:#00B050}
+  .sl .grp.r td{background:#FF0000;color:#fff}
+  .sl .ac.g{background:#00B050;font-weight:700}
+  .sl .ac.rk{background:#FF0000;color:#fff;font-weight:700}
+  .sl tr.nao td{background:#FCE4E4}
+  .sl tr.nao td.pflag{background:#FF0000;color:#fff;font-weight:700}
+  .sl .taxa{background:#E6F2F1;font-weight:700}
+  .sl .obs{text-align:left;max-width:300px;overflow:hidden;text-overflow:ellipsis}
+  .sl .s-bottom{display:grid;grid-template-columns:1.6fr 1fr 0.9fr;gap:14px;flex:0 0 auto}
+  .sl .s-bottom h3{margin:0 0 4px;font-size:18px;background:#E6F2F1;padding:4px 8px;text-align:center;color:#272833}
+  .sl .s-bottom table{font-size:16px}
+  .sl .s-bottom th{font-size:15px}
+  .sl tr.o th,.sl tr.o td{background:#E6F2F1;font-weight:700}
+  .sl tr.c th,.sl tr.c td{background:#F7F7F7;font-weight:700}
+  .sl .s-foot{font-size:15px;color:#333;flex:0 0 auto}
+  .sl .s-notas{border:2px solid #E6E7E8;border-radius:8px;padding:8px 12px;display:flex;flex-direction:column;overflow:hidden;background:#FFFFFF;min-width:0}
+  .sl .s-notas h3{margin:0 0 6px;font-size:15px;background:#E6F2F1;padding:4px 8px;text-align:center;color:#272833}
+  .sl .s-nt{font-size:17px;line-height:1.35;white-space:pre-wrap;overflow:hidden;color:#272833}
+
+  .pres{position:fixed;inset:0;background:#0B1314;z-index:50;display:flex;flex-direction:column}
+  .pres[hidden]{display:none}
+  .pres-bar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 12px;background:#0B1314}
+  .pres-tabs,.pres-actions{display:flex;gap:6px;flex-wrap:wrap}
+  .pres-tabs button{padding:8px 12px;border:1px solid #007E7A;background:#0B1314;color:#fff;border-radius:4px;cursor:pointer;font:inherit;font-weight:700}
+  .pres-tabs button[aria-pressed="true"]{background:#007E7A}
+  .pres-msg{color:#fff;font-size:13px;align-self:center}
+  .pres-stage{flex:1;position:relative;overflow:hidden}
+  #pres-scale{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center center;transform:translate(-50%,-50%) scale(var(--s,0.5))}
+  .imgm{position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:60;display:flex;align-items:center;justify-content:center;padding:16px}
+  .imgm[hidden]{display:none}
+  .imgm-box{background:#fff;color:#272833;padding:14px;border-radius:6px;max-width:100%;max-height:100%;overflow:auto;text-align:center}
+  .imgm img{max-width:100%;height:auto;border:1px solid #E6E7E8;cursor:zoom-in}
+  .imgm img.zoom{max-width:none;cursor:zoom-out}
+  #pres-res{min-height:44px;padding:8px 14px}
+
+  body.ro .editonly{display:none !important}
+  .share{background:var(--sub);border:1px solid var(--line);border-radius:4px;padding:10px 12px;margin:12px 0}
+  .share-row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+  .chk{font-size:13px;display:flex;gap:6px;align-items:center}
+  .ro-banner{background:var(--band);color:#272833;border-radius:4px;padding:8px 12px;margin:12px 0;font-size:13px}
+  .ro-banner[hidden],.empty#boot[hidden]{display:none}
+  .ro-banner.bad{background:#FCE4E4;color:#272833}
+  input:disabled,select:disabled{opacity:1;color:var(--text);background:var(--sub)}
+  button:disabled{opacity:.5;cursor:not-allowed}
+  code{font-size:12px}
+  .rel h2{margin:4px 0 6px;font-size:18px}
+  .rel h3{margin:16px 0 6px;font-size:15px;border-bottom:2px solid var(--teal);padding-bottom:3px}
+  .rel .meta{font-size:12px;opacity:.85}
+  .rel ul{margin:6px 0 6px 18px;padding:0}
+  .rel li{margin:5px 0;white-space:normal;line-height:1.35}
+  .obs-org{margin-top:18px}
+  .obs-row{margin:0 0 6px}
+  .obs-row.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .obs-row.one.left{width:calc(50% - 5px)}
+  .obs-row.one.right{width:calc(50% - 5px);margin-left:auto}
+  .obs-g{display:grid;gap:6px;grid-template-columns:repeat(var(--n,1),minmax(0,1fr))}
+  .obs-c{border:1px solid var(--line);border-radius:4px;padding:5px 8px;white-space:pre-wrap;word-break:break-word;line-height:1.35;background:var(--field)}
+  .obs-c.t{font-weight:700;color:var(--teal);background:var(--band);border-color:var(--band)}
+  @media (max-width:700px){.obs-row.two{grid-template-columns:1fr}.obs-row.one.left,.obs-row.one.right{width:100%}}
+  .rel .mines{font-size:12px;opacity:.9;margin:2px 0 4px}
+  .chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+  .chip{background:var(--sub);border:1px solid var(--line);border-radius:4px;padding:4px 8px;font-size:12px}
+  .sev{display:inline-block;font-size:11px;font-weight:700;padding:1px 6px;border-radius:3px;margin-right:6px;background:var(--sub);color:var(--text);border:1px solid var(--line);white-space:nowrap}
+  .sev.c{background:var(--red);color:#fff;border-color:var(--red)}
+  .sev.a{background:var(--orange);color:#272833;border-color:var(--orange)}
+  .ro-val.nao{background:var(--red);color:#fff}
+  .tx-g{background:#00B050 !important;color:#FFFFFF !important}
+  .est-band{background:#005EA4 !important;color:#FFFFFF !important}
+  #est-grid thead th{background:#005EA4;color:#FFFFFF}
+  .tx-y{background:#FFD54F !important;color:#272833 !important}
+  .tx-r{background:#FF7171 !important;color:#272833 !important}
+  .ro-val{display:inline-block;min-width:100%;padding:3px 6px;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .ro-val.prg{text-align:center;font-weight:700}
+  .ro-val.yes{background:var(--green);color:#fff}
+  .ro-val.q,.ro-val.num{text-align:right}
+  .ro-val.w-obs{text-align:left;white-space:normal;min-width:0}
+
+
+  /* ===== tabelas ajustadas para computador (celular/tablet: rolagem horizontal) ===== */
+  .wrap table:not(.keep){min-width:100%}
+  .wrap table thead th{position:sticky;top:0;z-index:2}
+  .wrap table tbody tr:nth-child(even):not(.nao):not(.media):not(.grp) td:not(.ac):not([class*="tx-"]):not(.yes){background:var(--sub)}
+  .wrap table tbody tr:not(.nao):not(.media):not(.grp):hover td:not(.ac):not([class*="tx-"]){background:#E6F2F1;color:#272833}
+
+  @media (max-width:700px){
+    .top h1{font-size:16px}
+    .page{padding:8px}
+    .import{grid-template-columns:1fr}
+    .card strong{font-size:16px}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="top">
+    <h1>REO-Reunião de Estratégia-Operacional-COI</h1>
+    <p id="source-line">Base: aba Qualidade · Reunião D+1 05/12/2026 · Campos editáveis; a segmentação por usina é fixa.</p>
+  </header>
+
+  <section class="import editonly" id="drop" aria-label="Importar arquivo">
+    <div>
+      <strong>Importar arquivo Excel ou CSV</strong>
+      <small>Use a aba Qualidade. Colunas necessárias: Destino, Usina, Risco, Producao e Fe. Demais colunas são opcionais. Faixas de risco são carregadas se houver Risco Inf, Risco Sup e Taxa_ref.</small>
+    </div>
+    <div class="actions">
+      <label class="chk" style="font-weight:700;gap:8px">Data D+1 <input id="data-d1" class="ed" type="text" value="05/12/2026" maxlength="10" style="width:112px;text-align:center" aria-label="Data D+1"></label>
+      <label class="btn" for="file">Adicionar arquivo Excel/CSV</label>
+      <input type="file" id="file" accept=".xlsx,.xlsm,.csv,.txt" hidden>
+      <button class="btn alt" type="button" id="reset">Dados originais</button>
+      <button class="btn alt" type="button" id="limpar-arquivo">Limpar Arquivo</button>
+      <button class="btn" type="button" id="app-win">Baixar app para Windows</button>
+      <button class="btn alt" type="button" id="app-html">Baixar HTML offline</button>
+    </div>
+    <p class="status" id="status" role="status"></p>
+  </section>
+
+  <section class="share editonly" id="share">
+    <div class="share-row">
+      <button class="btn" id="gen" type="button">Gerar visualização para convidados</button>
+      <label class="chk"><input type="checkbox" id="auto" checked> Atualizar convidados automaticamente a cada mudança</label>
+    </div>
+    <p class="status" id="share-status" role="status"></p>
+    <div class="share-row" style="margin-top:10px">
+      <span style="font-weight:700;font-size:14px">Enviar a visualização por:</span>
+      <button class="btn alt editonly" id="send-whatsapp" type="button">WhatsApp</button>
+      <button class="btn editonly" id="share-download" type="button">Baixar Arquivo</button>
+    </div>
+    <p class="status" id="share-link" role="status"></p>
+  </section>
+  <section class="ro-banner" id="ro-banner" hidden><strong>Visualização para convidados</strong> · somente leitura · <span id="ro-status"></span></section>
+  <div class="empty" id="boot">Carregando…</div>
+
+  <nav class="tabs" id="tabs" role="tablist"></nav>
+  <div class="toolbar"><button class="btn" id="present" type="button">Modo apresentação - ROM (16:9)</button><button class="btn" id="present-est" type="button">Modo apresentação — Estéril (16:9)</button><button class="btn" id="present-geral" type="button">Modo apresentação geral (16:9)</button><button class="btn" id="rel-btn" type="button">Verificar Observações e gerar relatório</button></div>
+
+  <section class="cards" id="cards"></section>
+
+  <section class="panel">
+    <div class="band" id="band-title"></div>
+    <div class="wrap"><table id="grid"></table></div>
+    <div class="toolbar"><button class="btn editonly" id="add" type="button">+ Adicionar linha</button><button class="btn alt editonly" id="clear-obs" type="button">Limpar observações desta usina</button></div>
+  </section>
+
+  <section class="panel" id="rel" hidden>
+    <div class="band">Relatório executivo — pontos de atenção (aba Observações)</div>
+    <div class="toolbar"><button class="btn alt" id="rel-save" type="button">Salvar relatório (HTML)</button><button class="btn" id="rel-close" type="button">Fechar observações</button><span class="status" id="rel-status" role="status"></span></div>
+    <div class="rel" id="rel-body" style="padding:8px 10px;border:1px solid var(--line);border-top:0"></div>
+  </section>
+
+  <section class="panel editonly" id="usina-notas-sec">
+    <div class="band" id="usina-notas-band">Bloco de anotações</div>
+    <div class="wrap" style="border-top:0;padding:8px">
+      <textarea id="usina-notas" rows="6" placeholder="Anotações desta usina…" style="width:100%;font:inherit;font-size:14px;padding:8px;background:var(--field);color:var(--text);border:1px solid var(--line);border-radius:4px;resize:vertical"></textarea>
+    </div>
+    <div class="toolbar"><button class="btn alt" id="usina-notas-clear" type="button">Limpar anotações</button><span class="status" id="usina-notas-status" role="status"></span></div>
+  </section>
+
+  <section class="panel">
+    <div class="band">Resumo da usina</div>
+    <div class="wrap"><table class="sum" id="sum"></table></div>
+  </section>
+
+  <section class="panel">
+    <div class="band">Destinos da usina selecionada</div>
+    <div class="wrap"><table class="dest" id="dest"></table></div>
+  </section>
+
+  <section class="panel">
+    <div class="band">Destinos — todas as usinas</div>
+    <div class="wrap"><table class="dest" id="destall"></table></div>
+  </section>
+
+  <section class="panel">
+    <div class="band">Instalações FLEX</div>
+    <div class="wrap"><table class="dest" id="flex"></table></div>
+    <p class="note">BSM2 FLEX e BSM6 FLEX são encontrados pelo nome do destino, com espaço, hífen ou maiúsculas. Aparecem zerados quando não há registros com esse destino no arquivo carregado.</p>
+  </section>
+
+  <section class="panel">
+    <div class="band">Oferta total de ROM para as US’s 01, 02 e 03</div>
+    <div class="wrap"><table class="sum" id="cons"></table></div>
+  </section>
+
+  <section class="panel" id="est-sec">
+    <div class="band est-band">Movimentação de Estéril</div>
+    <div class="cards" style="margin-top:8px">
+      <div class="card o"><span>Produção D+1 (t)</span><strong data-bind="e-prod"></strong></div>
+      <div class="card o"><span>Programa D+1 - (t/h)</span><strong data-bind="e-prog"></strong></div>
+      <div class="card"><span>Oferta - (t/h)</span><strong data-bind="e-oferta"></strong></div>
+      <div class="card r"><span>Não programado (t/h)</span><strong data-bind="e-nao"></strong></div>
+      <div class="card"><span>Oferta Total (t/h)</span><strong data-bind="e-tot"></strong></div>
+    </div>
+    <div class="wrap"><table class="grid" id="est-grid">
+      <thead><tr><th>Mina</th><th>Equipamento</th><th>Origem</th><th>Observação</th><th>Oferta (t/h)</th><th>Programado</th><th></th></tr></thead>
+      <tbody id="est-body"></tbody>
+    </table></div>
+    <div class="toolbar"><button class="btn editonly" id="est-add" type="button">+ Adicionar linha</button><button class="btn alt editonly" id="est-clear" type="button">Limpar observações</button></div>
+  </section>
+
+  <section class="panel editonly" id="notas-sec">
+    <div class="band">Bloco de anotações — Movimentação de Estéril</div>
+    <div class="wrap" style="border-top:0;padding:8px">
+      <textarea id="notas" rows="8" placeholder="Escreva aqui as anotações da reunião…" style="width:100%;font:inherit;font-size:14px;padding:8px;background:var(--field);color:var(--text);border:1px solid var(--line);border-radius:4px;resize:vertical"></textarea>
+    </div>
+    <div class="toolbar"><button class="btn alt" id="notas-clear" type="button">Limpar anotações</button><span class="status" id="notas-status" role="status"></span></div>
+  </section>
+
+  <section class="panel">
+    <div class="band">Faixas de risco → taxa (editável)</div>
+    <div class="wrap"><table class="bands" id="bands"></table></div>
+    <p class="note">Faixa: Risco Inf ≤ Risco &lt; próximo Risco Inf. A última faixa não tem limite superior. Produção por hora = Produção D+1 ÷ 24. Taxa ABACO e totais são calculados automaticamente. Alterações e importações valem apenas nesta página.</p>
+  </section>
+</div>
+
+<div class="pres" id="pres" hidden role="dialog" aria-modal="true" aria-label="Modo apresentação">
+  <div class="pres-bar">
+    <div class="pres-tabs" id="pres-tabs">
+      <button type="button" data-pu="U1">Usina 01</button>
+      <button type="button" data-pu="U2">Usina 02</button>
+      <button type="button" data-pu="U3">Usina 03</button>
+      <button type="button" data-pu="EST">Movimentação de Estéril</button>
+      <button type="button" data-pu="GERAL">Geral (3 usinas)</button>
+    </div>
+    <div class="pres-actions">
+      <span class="pres-msg" id="pres-msg"></span>
+      <select id="pres-res" class="btn alt" aria-label="Resolução da imagem"><option value="4k">4K · 3840×2160</option><option value="8k">8K · 7680×4320</option></select>
+      <button class="btn alt" id="pres-ver" type="button">Ver imagem</button>
+      <button class="btn" id="pres-save" type="button">Salvar imagem 16:9</button>
+      <button class="btn alt" id="pres-close" type="button">Fechar (Esc)</button>
+    </div>
+  </div>
+  <div class="pres-stage" id="pres-stage"><div id="pres-scale"><div id="slide" class="sl"></div></div></div>
+</div>
+
+<div class="imgm" id="imgm" hidden>
+  <div class="imgm-box">
+    <p id="imgm-txt"></p>
+    <img id="imgm-img" alt="Slide 16:9 da oferta de ROM">
+    <p><button class="btn" id="imgm-close" type="button">Fechar</button></p>
+  </div>
+</div>
+
+<script>
+const FONTE_HTML = '<!doctype html>\n' + document.documentElement.outerHTML;
+const DEFAULT = {"esterilTotal": 217585.50999999949, "records": [{"equip": "8115", "origem": "PUL-N5E-BSM3", "destino": "BSM3", "usina": "U1", "producao": 50792.44000000002, "risco": 2.0, "fe": 62.15000000000038, "sio2": 4.2600000000000176, "p": 0.0600000000000002, "al2o3": 2.990000000000049, "mn": 0.8800000000000021, "g1a": 6.969999999999874, "ppc": 2.560000000000047, "obs": ""}, {"equip": "1002", "origem": "M1-595-CV1-N-A", "destino": "BRIT-REP2", "usina": "U3", "producao": 2014.51, "risco": 1.0, "fe": 67.98, "sio2": 0.679999999999997, "p": 0.07000000000000038, "al2o3": 0.4800000000000002, "mn": 0.05000000000000003, "g1a": 14.849999999999925, "ppc": 1.4699999999999958, "obs": ""}, {"equip": "1002", "origem": "M1-595-CV1-N-A", "destino": "BRIT-REP6", "usina": "U3", "producao": 5036.3099999999995, "risco": 1.0, "fe": 67.98, "sio2": 0.679999999999997, "p": 0.07000000000000038, "al2o3": 0.4800000000000002, "mn": 0.05000000000000003, "g1a": 14.849999999999925, "ppc": 1.4699999999999958, "obs": ""}, {"equip": "8108", "origem": "PUL-N4WN-430-CV2", "destino": "BSM4", "usina": "U1", "producao": 28993.34999999999, "risco": 3.0, "fe": 58.10000000000054, "sio2": 10.39, "p": 0.02000000000000032, "al2o3": 2.7499999999999876, "mn": 0.5199999999999975, "g1a": 26.869999999999717, "ppc": 2.6099999999999652, "obs": ""}, {"equip": "2010", "origem": "N4EA-385-CV1-U-A", "destino": "BRIT-L1", "usina": "U1", "producao": 9752.210000000001, "risco": 1.0, "fe": 67.08000000000068, "sio2": 2.040000000000019, "p": 0.01000000000000002, "al2o3": 0.830000000000006, "mn": 0.14999999999999938, "g1a": 1.3600000000000008, "ppc": 0.20000000000000012, "obs": ""}, {"equip": "2010", "origem": "N4EA-385-CV1-U-A", "destino": "BRIT-L2", "usina": "U1", "producao": 9853.080000000002, "risco": 1.0, "fe": 67.08000000000068, "sio2": 2.040000000000019, "p": 0.01000000000000002, "al2o3": 0.830000000000006, "mn": 0.14999999999999938, "g1a": 1.3600000000000008, "ppc": 0.20000000000000012, "obs": ""}, {"equip": "8113", "origem": "M1-430-CV1-S-A", "destino": "BSM7", "usina": "U1", "producao": 38704.589999999975, "risco": 1.0, "fe": 67.63999999999946, "sio2": 1.2900000000000102, "p": 0.02000000000000033, "al2o3": 0.5599999999999987, "mn": 0.08000000000000132, "g1a": 0.11999999999999877, "ppc": 0.5899999999999924, "obs": ""}, {"equip": "2007", "origem": "N5E-565-CV1-U-A", "destino": "BRIT-REP6", "usina": "U3", "producao": 7056.64, "risco": 2.0, "fe": 65.44000000000041, "sio2": 1.0400000000000067, "p": 0.029999999999999808, "al2o3": 1.3099999999999983, "mn": 1.1400000000000057, "g1a": 6.660000000000029, "ppc": 1.8299999999999987, "obs": ""}, {"equip": "2007", "origem": "N5E-565-CV1-U-A", "destino": "BSM3", "usina": "U1", "producao": 10692.510000000002, "risco": 2.0, "fe": 65.44000000000041, "sio2": 1.0400000000000067, "p": 0.029999999999999808, "al2o3": 1.3099999999999983, "mn": 1.1400000000000057, "g1a": 6.660000000000029, "ppc": 1.8299999999999987, "obs": ""}, {"equip": "8108", "origem": "PUL-N4WN-NW2-580", "destino": "BSM4", "usina": "U1", "producao": 11211.83, "risco": 3.0, "fe": 65.76000000000016, "sio2": 2.840000000000018, "p": 0.030000000000000013, "al2o3": 0.3399999999999985, "mn": 0.4999999999999981, "g1a": 4.199999999999986, "ppc": 1.7399999999999978, "obs": ""}, {"equip": "8109", "origem": "PUL-N4WSA-SUL3-630", "destino": "BSM5", "usina": "U2", "producao": 11063.360000000002, "risco": 2.0, "fe": 61.6100000000001, "sio2": 6.499999999999987, "p": 0.019999999999999928, "al2o3": 2.6500000000000123, "mn": 0.31999999999999884, "g1a": 9.349999999999987, "ppc": 2.1399999999999935, "obs": ""}, {"equip": "8109", "origem": "PUL-N4WSA-BSM6", "destino": "BSM5", "usina": "U2", "producao": 8471.86, "risco": 1.0, "fe": 61.41999999999979, "sio2": 8.189999999999968, "p": 0.03000000000000011, "al2o3": 1.739999999999997, "mn": 0.23000000000000073, "g1a": 18.570000000000046, "ppc": 1.8400000000000059, "obs": ""}, {"equip": "8118", "origem": "N5E-13f", "destino": "BRIT-REP6", "usina": "U3", "producao": 12117.670000000002, "risco": 1.0, "fe": 46.629999999999555, "sio2": 29.750000000000238, "p": 0.02999999999999972, "al2o3": 1.1499999999999901, "mn": 0.2599999999999996, "g1a": 46.42000000000038, "ppc": 1.5600000000000003, "obs": ""}, {"equip": "8118", "origem": "N5E-13f", "destino": "BRIT-REP2", "usina": "U3", "producao": 8774.87, "risco": 1.0, "fe": 46.629999999999555, "sio2": 29.750000000000238, "p": 0.02999999999999972, "al2o3": 1.1499999999999901, "mn": 0.2599999999999996, "g1a": 46.42000000000038, "ppc": 1.5600000000000003, "obs": ""}, {"equip": "8109", "origem": "PUL-N4WSA-655-CV4", "destino": "BSM5", "usina": "U2", "producao": 7352.750000000003, "risco": 1.0, "fe": 44.019999999999904, "sio2": 27.210000000000107, "p": 0.019999999999999952, "al2o3": 0.8999999999999978, "mn": 0.31999999999999923, "g1a": 51.659999999999826, "ppc": 1.3500000000000025, "obs": ""}], "bands": [{"inf": 0.0, "sup": 2.0, "label": "> 3.5 kt/h"}, {"inf": 2.0, "sup": 2.5, "label": "2.5 kt/h - 3.5 kt/h"}, {"inf": 2.5, "sup": 3.0, "label": "< 2.5 kt/h"}], "obs": [["", "", "Observações gerais Minas de Carajás - 05/12/2026", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], ["", "", "- Caso alguma das máquinas do minério de blend não rode de acordo com a programação, as máquinas com alto teor de alumina deverão ser reduzidas proporcionalmente para não estourar a qualidade;\n- Não alimentar pulmão durante trocas de turno sem blending (Poderá ser feito tentativa de alimentar U3 caso o material atenda para alimentação - Com aval do técnico do planejamento/usina);\n- As frentes mapeadas como \"minério-jaspelito\" (contato) só poderão alimentar BRIT (risco de rasgo de correia);\n- Caso o remanejo de caminhões venha a comprometer a movimentação da mina de origem ou a DF caminhões da mina de origem estiver baixa, deverá ser feito a devolução total ou parcial, reduzindo assim caminhões das máquinas de menor prioridade na mina de destino;", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], ["", "", "Maquinas em manutenção", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], ["", "", "1002 | 06:00 → 08:30 | Revisão diaria de lubrificação  / Manutenção preventiva de rotina + Lubrificação - 1ª", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], ["", "", "8113 | 00:00 → 01:59 | Parada - Franquia Diária/Manutenção  \nPreventiva de Rotina - 1ª", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], ["", "", "2010 | 13:00 → 15:59 | FPS + Revisão diaria de lubrificação  / Manutenção preventiva de rotina + Lubrificação - 1ª", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], ["", "", "2008 | 00:00 → 23:59 | CORRETIVA ACIDENTE - Trocar vidro lateral da cabine + passarela danificada +  Revisão de lubrificação diaria / PREVISÃO DE LIBERAÇÃO: Em avaliação  - 1ª", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], ["", "", "8108 | 00:00 → 03:59 | REALIZAR TORQUE ESTRUTURAL 2 HORAS REFERENTE AOS MANCAIS DO LIFT ARM/REALIZAR EM OFICINA - 1ª", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], ["", "", "905 | 09:00 → 11:30 | FPS + Revisão diaria de lubrificação  / Manutenção preventiva de rotina + Lubrificação - 1ª", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], ["", "", "8109 | 07:00 → 12:59 | CORRIGIR VAZAMENTO DE COMBUSTIVEL LADO DIREITO- BANCADA A DO MOTOR DIESEL - SERA  PEGA DO MOTOR\n + AVALIAR VAZAMENTO DA LINHA LUBRIFICAÇÃO BANCADA B + TROCAR BATENTE BELL CRANCK LADO ESQUERDO +  Lubrificação de Rotina 202606216693/Manutenção  \nPreventiva de Rotina", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], ["", "", "8112 | 00:00 → 23:59 | PREVENTIVA 2000HS +*202605036948 TROCAR BOMBA DE CIRCULAÇÃO DO ÓLEO HIDRÁ\n*202605328681 SUBST DRIVER TD  + MOTOR DE TRAÇÃO (EXTRA Caçamba) +REALIZAR COMPLEMENTAÇÃO OLEO HIDRAULICO / PTO  202604617806 + Lubrificaçãi de Rotina 202606216528/Manutenção  \nPreventiva de Rotina", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], ["", "", "8114 | 00:00 → 01:59 | Parada - Franquia Diária/Manutenção  \nPreventiva de Rotina - 1ª", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], ["", "", "8117 | 12:00 → 15:59 | REALIZAR TORQUE ESTRUTURAL 2 HORAS + Lubrificação de Rotina 202606199807/REALIZAR EM OFICINA - 1ª", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], ["", "", "904 | 00:00 → 23:59 | REVISÃO 3.000HS + TROCAR LINK PADLOCK LD + Bombeiros + Revisão diaria de lubrificação  / PREVISÃO DE LIBERAÇÃO 08/12/2026 18:00:00 - 1ª", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], ["", "", "8115 | 19:00 → 21:59 | AVALIAR AVANÇOS NA TRINCA LIFT ARM+Lubrificação de Rotina 202606216531/Manutenção  \nPreventiva de Rotina - 1ª", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], ["", "", "8118 | 00:00 → 01:59 | Parada - Franquia Diária/Manutenção  \nPreventiva de Rotina - 1ª", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], ["", "", "701 | 00:00 → 23:59 | Backlogs + Reparos da caçamba + Revisão de lubrificação diaria  / PREVISÃO DE LIBERAÇÃO 08/12/2026 18:00:00 - 1ª", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], ["", "", "Frentes com contato de Jaspilito (>4 Si)", "", "", "", "", "", "", "Frentes de blend para sílica (<2,5 Si)", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], ["", "", 8115, "PUL-N5E-BSM3", "BSM3", "", "", "", "", 1002, "M1-595-CV1-N-A", "BRIT-REP2", 2007, "N5E-565-CV1-U-A", "BRIT-REP6", "", "", "", "", "", "", "", "", "", "", ""], ["", "", 8108, "PUL-N4WN-430-CV2", "BSM4", "", "", "", "", 1002, "M1-595-CV1-N-A", "BRIT-REP6", 2007, "N5E-565-CV1-U-A", "BSM3", "", "", "", "", "", "", "", "", "", "", ""], ["", "", 8109, "PUL-N4WSA-SUL3-630", "BSM5", "", "", "", "", 2010, "N4EA-385-CV1-U-A", "BRIT-L1", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], ["", "", 8109, "PUL-N4WSA-BSM6", "BSM5", "", "", "", "", 2010, "N4EA-385-CV1-U-A", "BRIT-L2", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], ["", "", 8118, "N5E-13f", "BRIT-REP6", "", "", "", "", 8113, "M1-430-CV1-S-A", "BSM7", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], ["", "", 8118, "N5E-13f", "BRIT-REP2", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], ["", "", 8109, "PUL-N4WSA-655-CV4", "BSM5", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], ["", "", "Frentes com risco de Manuseio:", "", "", "", "", "", "", "Frentes de blend p/ Manuseio:", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], ["", "", "Frentes com risco 3:", "PUL-N4WN-430-CV2", "", "", "", "", "", "Frentes com risco 0 <-> 1:", "N5S-520-CV1-EXP1-A", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], ["", "", "", "PUL-N4WN-NW2-580", "", "", "", "", "", "", "M1-430-CV1-S-A", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], ["", "", "", "PUL-N5E-BSM3", "", "", "", "", "", "", "M1-595-CV1-N-A", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], ["", "", "", "", "", "", "", "", "", "", "N4EA-385-CV1-U-A", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], ["", "", "", "", "", "", "", "", "", "", "N5E-13f", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], ["", "", "", "", "", "", "", "", "", "", "PUL-N4WSA-655-CV4", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], ["", "", "", "", "", "", "", "", "", "", "PUL-N4WSA-BSM6", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], ["", "", "M1:", "", "", "", "", "", "", "N5S:\n\nCR8115 Inicia o dia no pulmão bsm3, após locomove para bco-505 N5S\n", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], ["", "", "📋 OBSERVAÇÕES M1(3 itens):\n1. Programada alimentando bsm7.; \n2. Programada realizar lavra de estéril.; \n3. Programada das 00h às 06h finalizar locomoção e manobra de cabo e instalação de trapézio prevista entrar apta as 07h, alimentando bsm7.; ", "", "", "", "", "", "", "📋 OBSERVAÇÕES N5S(5 itens):\n1. Manutenção Preventiva.; \n2. 2009 Previsto iniciar as 08h a primeira locomoção e manobra de cabo ate o ponto que atende desmonte, assim que equipe redel finalizar as atividades da ESC1002. Equipe redel irá realizar o reposicionamento do painel antes do desmonte que esta programado para as 14:30h. Após desmonte segue a sequencia de locomoção e manobra de cabo para frente de lavrar.; \n3. Sem programação; \n4. Sábado 05/12/2026: *N5SUL às 14h30min* Avanço para Escavadeira 2009 (banco 520) (358kt)(PP5S-520-0903-A0-11-MP)Interdição do acesso ao fundo de cava N5SUL; \n5. Impacto de 30min na operação da cava; ", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], ["", "", "Manutenções de máquinas", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], ["", "", 1, "", "", "", "", "", "", 1, "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], ["", "", 2, "", "", "", "", "", "", 2, "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], ["", "", 3, "", "", "", "", "", "", 3, "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], ["", "", 4, "", "", "", "", "", "", 4, "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], ["", "", 5, "", "", "", "", "", "", 5, "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], ["", "", "N5W:", "", "", "", "", "", "", "N4E:", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], ["", "", "📋 OBSERVAÇÕES N5W(1 itens):\n1. Sem observações para N5W.; ", "", "", "", "", "", "", "📋 OBSERVAÇÕES N4E(1 itens):\n1. Sem observações para N4E.; ", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], ["", "", "", "", "", "", "", "", "", "N4E-AT:", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], ["", "", "", "", "", "", "", "", "", "📋 OBSERVAÇÕES N4EA(2 itens):\n1. ESC – 0906 – Posicionada na mafica-sã a esquerda, material desmontado. Concluindo essa geometria ficará parada aguardando sequenciamento de mina; \n2. CR – 8111- Posicionada na lama da U&M e no 610 MS mandando forro para o 625; ", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", " ", "", "", ""], ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], ["", "", "- N5E: \n\n\n\n", "", "", "", "", "", "", "N4WN:", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], ["", "", "📋 OBSERVAÇÕES N5E(3 itens):\n1. Programado alimentando bsm3.; \n2. Programada alimentando os reps.; \n3. Programada lavra seletiva.; ", "", "", "", "", "", "", "📋 OBSERVAÇÕES N4WN(6 itens):\n1. CR-8108 Programada no pulmão 430 cv2, e pulmão do 580 noroeste dois, alimentando BSM4; \n2. CR-8108 Programada 1 hora no código de disponível para operar no pulmão do 430, com abjetivo de movimentar material para operacionalizar área de carregamento; \n3. Escavadeira TG 0905 Programada no banco 580 cv1 U-A em lavra de estéril, para deposito noroeste dois; \n4. Com seletividade em máfia sã e máfia decomposta; \n5. Escavadeira TG 802 Fica no código de disponível para operar, com o comentário de movimentação de material, executando atividades no deposito noroeste 1, para terraplanagem; \n6. CR programada no PUL_NW2 e PUL_CV2_N4WN com impacto programado de movimentação de material, devido ao longo do dia precisar retirar algumas viagens abrindo para o material de melhor condição operacional; ", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], ["", "", "N4WS:", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], ["", "", "📋 OBSERVAÇÕES N4WS(1 itens):\n1. Sem observações para N4WS.; ", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], ["", "", "📋 OBSERVAÇÕES N4WSA(11 itens):\n1. Escavadeira TG 0907 Programada das 00:00 às 04:00 H manobra de cabo para atividade da terraplanagem, das 04:00 às 08:00 H atividade da terraplanagem correção de rampa e acesso, das 08:00 às 18:00 H desligamento programado redel, das 18:00 às 19:30 troca de turno redel, após manobra de cabo das 19:30 às 23:59 H; \n2. ESC801 - Programada no estéril, irá operar no banco abaixo de onde estava tombando material, sem perder as condições do banco de tombar material; \n3. CR-8117 Programada operar no estoque de forro 610, atendendo parça, acesso e deposito; \n4. CR-8114 Programada no banco 535 cv2 em lavra de estéril; \n5. CR-8109 Programada iniciar o dia no PUL SUL3 630 finalizando a programação, locomove para pulmão do 655cv4 w sul após finalizar a programão locomove para PUL BSM6; \n6. dia 05/12 a equipe de retaludamento precisará bloquear o acesso principal de 06hs as 12hs para locomoção do minerador para oficina; \n7. *Comentários Terraplanagem*0905 – Programada conforme D7; \n8. 0905 – Direcionar 7kt de forro para atividade CAL PAD oficina Wnorte; \n9. 802 – Sem programação; \n10. 801 – Programada no BCo 670 durante parada da 0907 ( elétrica de redes); \n11. 907 – Parada pela equipe Redel , neste período equipe de terraplanagem fara as tratativas de melhorias no piso, padronização de leira e confecção de leira para acomodar cabo até as 18:00; ", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], ["", "", "", "Nº CAMINHÕES DISP. (P.LAVRA )", "", "", "", "", "", "", "Nº CAMINHÕES PROGRAMADOS D+1", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], ["", "", "", "240st", "320st", "400st", "TOTAL", "", "", "", "240st", "320st", "400st", "TOTAL", "", "", "", "", "", "", "", "", "", "", "", ""], ["", "", "N4W", 5, 18, 16, 39, "", "", "N4W", 6.0016, 17.9969, 13.2209, 37.2195, "", "", "", "", "", "", "", "", "", "", "", ""], ["", "", "N4E", 0, 22, 0, 22, "", "", "N4E", 0, 22, 0, 22, "", "", "", "", "", "", "", "", "", "", "", ""], ["", "", "N5", 9, 15, 14, 38, "", "", "N5", 7.9984, 11.9998, 13.5543, 33.5526, "", "", "", "", "", "", "", "", "", "", "", ""], ["", "", "CARAJÁS", 14, 52, 30, 96, "", "", "CARAJÁS", 14, 52, 30, 96, "", "", "", "", "", "", "", "", "", "", "", ""], ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], ["", "", "LOCOMOÇÕES PREVISTAS DE CAMINHÕES ENTRE MINAS", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], ["", "", "Mina de Origem", "Mina de destino", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], ["", "", "N4W", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], ["", "", "N4E", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], ["", "", "N5", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""]], "esteril": [{"mina": "M1", "equip": "903", "origem": "M1-535-CV1-S-A", "destino": "DEP-N5W-630-MS-A", "producao": 59269.46999999991, "material": "Estéril"}, {"mina": "N5E", "equip": "2007", "origem": "N5E-565-CV1-U-A", "destino": "DEP-N5E-NORTE1-710", "producao": 16715.22, "material": "Estéril"}, {"mina": "N5E", "equip": "2007", "origem": "N5E-565-CV1-U-A", "destino": "DEP-N5W-610", "producao": 17296.76, "material": "Estéril"}, {"mina": "N5W", "equip": "8118", "origem": "N5W-LIMP-REP6", "destino": "DEP-N5W-630", "producao": 2138.7799999999997, "material": "Estéril"}, {"mina": "N5W", "equip": "8118", "origem": "N5W-LIMP-REP2", "destino": "DEP-N5W-630", "producao": 2138.7799999999997, "material": "Estéril"}, {"mina": "N4EA", "equip": "906", "origem": "N4EA-445-CV1-U-A", "destino": "DEP-N4EA-SUL3-590", "producao": 1983.67, "material": "Estéril-Forro"}, {"mina": "N4EA", "equip": "2006", "origem": "N4EA-415-CV1-U-A", "destino": "DEP-N4EA-SUL3-590", "producao": 44535.68999999992, "material": "Estéril"}, {"mina": "N4EA", "equip": "8111", "origem": "LIMP-N4EA-365-UEM", "destino": "DEP-N4EA-SUL3-590-A", "producao": 20676.340000000026, "material": "Estéril-Lama"}, {"mina": "N4WN", "equip": "905", "origem": "N4WN-580-CV1-U-A", "destino": "DEP-N4WN-NW2-600", "producao": 43273.79999999995, "material": "Estéril"}, {"mina": "N4WN", "equip": "905", "origem": "N4WN-580-CV1-U-A", "destino": "DEP-N4WN-NW2-600", "producao": 9557.000000000002, "material": "Estéril-Forro"}, {"mina": "N4WSA", "equip": "801", "origem": "N4WSA-670-CV2-E-A", "destino": "DEP-N4WSA-JAC-680", "producao": 17595.720000000016, "material": "Estéril"}, {"mina": "N4WSA", "equip": "801", "origem": "N4WSA-670-CV2-E-A", "destino": "DEP-N4WSA-JAC-720-CALPAD", "producao": 17595.730000000014, "material": "Estéril"}, {"mina": "N4WSA", "equip": "8114", "origem": "N4WSA-535-CV2-W-A", "destino": "DEP-N4WSA-JAC-680", "producao": 20942.23000000002, "material": "Estéril"}, {"mina": "N4WSA", "equip": "8114", "origem": "N4WSA-535-CV2-W-A", "destino": "DEP-N4WSA-SUL3-610", "producao": 19060.389999999992, "material": "Estéril"}], "progEst": {"M1": 59269.47, "N5S": 0.0, "N5W": 4277.56, "N5E": 34011.98, "N4EA": 67195.7, "N4E": 0.0, "N4WS": 0.0, "N4WN": 52830.8}};
+
+const USINAS = [
+  {key:'U1', nome:'Usina 01', titulo:'US-01'},
+  {key:'U2', nome:'Usina 02', titulo:'US-02'},
+  {key:'U3', nome:'Usina 03', titulo:'US-03'}
+];
+const Q = [
+  {k:'peso',l:'Peso'},{k:'fe',l:'Fe'},{k:'sio2',l:'SiO2'},{k:'p',l:'P'},
+  {k:'al2o3',l:'Al2O3'},{k:'mn',l:'Mn'},{k:'g1a',l:'G1A'},{k:'ppc',l:'PPC'}
+];
+const QUAL = ['fe','sio2','p','al2o3','mn','g1a','ppc'];
+const qd = k => (k === 'p' || k === 'mn') ? 2 : 1;
+const FLEX = ['BSM2 FLEX', 'BSM6 FLEX', 'BSM5'];
+const chaveDestino = s => String(s || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+
+let records = DEFAULT.records.map(r => ({...r}));
+let bands = DEFAULT.bands.map(b => ({...b}));
+let sourceLabel = 'Dados originais (aba Qualidade)';
+let seq = 1000;
+let cur = 'U1';
+const programa = {};
+const rows = {U1: [], U2: [], U3: []};
+let obsRows = DEFAULT.obs || [];
+let presView = 'U1';
+let esteril = [];
+let dataD1 = '05/12/2026';
+let fonteSalva = false;
+const DATA_D1_PADRAO = '05/12/2026';
+const DATA_KEY = 'rom_data_d1';
+const DATA_RE = /^(0[1-9]|[12]\d|3[01])\/(0[1-9]|1[0-2])\/\d{4}$/;
+let ultimoEsteril = null;
+const ULTIMO_KEY = 'rom_ultimo_arquivo';
+const DOC_PATH = 'visualizacao/atual';
+let db = null, user = null, RO = false, published = false, autoSync = true;
+let lastSaved = '', syncTimer = null, writing = false, pendingWrite = false;
+
+// ---------- utilidades ----------
+const num = v => (typeof v === 'number' && isFinite(v)) ? v : 0;
+const parse = s => { const v = parseFloat(String(s).replace(',', '.')); return isFinite(v) ? v : 0; };
+const parseOferta = s => {
+  let x = String(s ?? '').trim();
+  if (/^\d{1,3}(\.\d{3})+$/.test(x)) x = x.replace(/\./g, '');
+  else x = x.replace(',', '.');
+  const v = Number(x);
+  return x !== '' && isFinite(v) ? v : NaN;
+};
+const parseNum = v => {
+  if (typeof v === 'number') return isFinite(v) ? v : NaN;
+  let s = String(v ?? '').trim();
+  if (s === '') return NaN;
+  if (s.includes(',')) s = s.replace(/\./g, '').replace(',', '.');
+  const n = Number(s);
+  return isFinite(n) ? n : NaN;
+};
+const fmt = (v, d = 1) => Number(v || 0).toLocaleString('pt-BR', {minimumFractionDigits: d, maximumFractionDigits: d});
+const inVal = (v, d) => (Math.round(num(v) * 10 ** d) / 10 ** d).toFixed(d);
+const esc = s => String(s ?? '').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const norm = s => String(s ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]/g, '');
+const usinaKey = v => { const m = String(v ?? '').trim().match(/(\d)\s*$/); return m && ['1','2','3'].includes(m[1]) ? 'U' + m[1] : null; };
+const tot = r => num(r.hf) + num(r.mh);
+const bandIdx = risco => Math.max(0, Math.min(bands.filter(b => num(b.inf) <= risco).length - 1, bands.length - 1));
+const taxaLabel = risco => bands[bandIdx(risco)] ? bands[bandIdx(risco)].label : '—';
+const isBlend = r => bandIdx(num(r.risco)) === 0;
+const taxaCls = label => {
+  const s = String(label ?? '').trim();
+  if (/^>/.test(s)) return 'tx-g';
+  if (/^</.test(s)) return 'tx-r';
+  if (/2[.,]5.*3[.,]5/.test(s)) return 'tx-y';
+  return '';
+};
+const allRows = () => USINAS.flatMap(u => rows[u.key]);
+const findRow = uid => { for (const k in rows) { const r = rows[k].find(x => x.uid === uid); if (r) return r; } return null; };
+const setBind = (name, text) => document.querySelectorAll(`[data-bind="${name}"]`).forEach(el => el.textContent = text);
+const setStatus = (msg, kind) => { const el = document.getElementById('status'); el.textContent = msg; el.className = 'status' + (kind ? ' ' + kind : ''); };
+const fitInput = el => {
+  const len = Math.min(Math.max(String(el.value || '').length, String(el.placeholder || '').length, 5), 90);
+  el.style.width = (len + 4) + 'ch';
+};
+const fitAll = () => document.querySelectorAll('#grid input.ed').forEach(fitInput);
+
+// ---------- leitor de .xlsx embutido (funciona offline, sem bibliotecas) ----------
+const colIdx = letras => { let n = 0; for (const ch of letras) n = n * 26 + (ch.charCodeAt(0) - 64); return n - 1; };
+async function inflateRaw(bytes) {
+  const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
+  return new Uint8Array(await new Response(stream).arrayBuffer());
+}
+function zipIndice(buf) {
+  const dv = new DataView(buf), u8 = new Uint8Array(buf);
+  let eocd = -1;
+  for (let i = buf.byteLength - 22; i >= Math.max(0, buf.byteLength - 65557); i--) {
+    if (dv.getUint32(i, true) === 0x06054b50) { eocd = i; break; }
+  }
+  if (eocd < 0) throw new Error('o arquivo não é um .xlsx válido');
+  const total = dv.getUint16(eocd + 10, true), cdOff = dv.getUint32(eocd + 16, true);
+  const entradas = {};
+  let p = cdOff;
+  for (let k = 0; k < total; k++) {
+    if (dv.getUint32(p, true) !== 0x02014b50) break;
+    const metodo = dv.getUint16(p + 10, true), tam = dv.getUint32(p + 20, true);
+    const nl = dv.getUint16(p + 28, true), xl = dv.getUint16(p + 30, true), cl = dv.getUint16(p + 32, true);
+    const loc = dv.getUint32(p + 42, true);
+    entradas[new TextDecoder().decode(u8.subarray(p + 46, p + 46 + nl))] = {metodo, tam, loc};
+    p += 46 + nl + xl + cl;
+  }
+  return {dv, u8, entradas};
+}
+async function zipLer(z, nome) {
+  const e = z.entradas[nome]; if (!e) return null;
+  const nl = z.dv.getUint16(e.loc + 26, true), xl = z.dv.getUint16(e.loc + 28, true);
+  const ini = e.loc + 30 + nl + xl;
+  const dados = z.u8.subarray(ini, ini + e.tam);
+  const bytes = e.metodo === 0 ? dados : e.metodo === 8 ? await inflateRaw(dados) : null;
+  if (!bytes) throw new Error('compressão não suportada no arquivo');
+  return new TextDecoder('utf-8').decode(bytes);
+}
+const xmlDoc = s => new DOMParser().parseFromString(s, 'application/xml');
+function sheetRows(doc, sst) {
+  const rows = [];
+  let proximo = 0;
+  for (const linha of Array.from(doc.getElementsByTagName('row'))) {
+    const n = (Number(linha.getAttribute('r')) || (proximo + 1)) - 1;
+    const arr = rows[n] || (rows[n] = []);
+    proximo = n + 1;
+    for (const c of Array.from(linha.getElementsByTagName('c'))) {
+      const m = (c.getAttribute('r') || '').match(/^([A-Z]+)/);
+      const col = m ? colIdx(m[1]) : arr.length;
+      const tipo = c.getAttribute('t') || 'n';
+      const v = c.getElementsByTagName('v')[0];
+      let val = '';
+      if (tipo === 's') val = v ? (sst[Number(v.textContent)] ?? '') : '';
+      else if (tipo === 'inlineStr') val = Array.from(c.getElementsByTagName('t')).map(x => x.textContent).join('');
+      else if (tipo === 'str') val = v ? v.textContent : '';
+      else if (tipo === 'b') val = v ? v.textContent === '1' : false;
+      else if (tipo === 'e') val = '';
+      else val = v && v.textContent !== '' ? Number(v.textContent) : '';
+      arr[col] = val;
+    }
+  }
+  for (let i = 0; i < rows.length; i++) rows[i] = rows[i] ? Array.from(rows[i], x => x === undefined ? '' : x) : [];
+  return rows;
+}
+async function readXlsx(buf) {
+  const z = zipIndice(buf);
+  const wb = xmlDoc(await zipLer(z, 'xl/workbook.xml') || '');
+  const relTxt = await zipLer(z, 'xl/_rels/workbook.xml.rels') || '';
+  const rels = {};
+  Array.from(xmlDoc(relTxt).getElementsByTagName('Relationship')).forEach(r => { rels[r.getAttribute('Id')] = r.getAttribute('Target'); });
+  const sstTxt = await zipLer(z, 'xl/sharedStrings.xml');
+  const sst = [];
+  if (sstTxt) Array.from(xmlDoc(sstTxt).getElementsByTagName('si')).forEach(si => {
+    let s = '';
+    Array.from(si.childNodes).forEach(ch => {
+      if (ch.nodeType !== 1) return;
+      if (ch.localName === 't') s += ch.textContent;
+      else if (ch.localName === 'r') Array.from(ch.childNodes).forEach(x => { if (x.nodeType === 1 && x.localName === 't') s += x.textContent; });
+    });
+    sst.push(s);
+  });
+  const ordem = [], abas = {};
+  for (const sh of Array.from(wb.getElementsByTagName('sheet'))) {
+    const nome = sh.getAttribute('name');
+    const rid = sh.getAttribute('r:id') || sh.getAttributeNS('http://schemas.openxmlformats.org/officeDocument/2006/relationships', 'id');
+    let alvo = rels[rid] || '';
+    alvo = alvo.startsWith('/') ? alvo.slice(1) : 'xl/' + alvo;
+    const txt = await zipLer(z, alvo);
+    if (!txt) continue;
+    ordem.push(nome);
+    abas[nome] = sheetRows(xmlDoc(txt), sst);
+  }
+  return {ordem, abas};
+}
+
+// ---------- leitura de arquivo ----------
+function parseCsv(text) {
+  const first = (text.split(/\r?\n/)[0] || '');
+  const count = ch => (first.split(ch).length - 1);
+  const delim = [';', ',', '\t'].sort((a, b) => count(b) - count(a))[0];
+  const out = []; let row = [], field = '', q = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (q) {
+      if (c === '"') { if (text[i + 1] === '"') { field += '"'; i++; } else q = false; }
+      else field += c;
+    } else if (c === '"') q = true;
+    else if (c === delim) { row.push(field); field = ''; }
+    else if (c === '\n') { row.push(field); out.push(row); row = []; field = ''; }
+    else if (c !== '\r') field += c;
+  }
+  if (field !== '' || row.length) { row.push(field); out.push(row); }
+  return out;
+}
+
+function extract(rowsArr) {
+  let h = -1;
+  for (let i = 0; i < Math.min(rowsArr.length, 60); i++) {
+    const ns = (rowsArr[i] || []).map(norm);
+    if (ns.includes('destino') && ns.includes('usina') && ns.includes('risco')) { h = i; break; }
+  }
+  if (h < 0) throw new Error('cabeçalho não encontrado (são necessárias as colunas Destino, Usina e Risco)');
+  const map = {};
+  rowsArr[h].forEach((c, j) => { const k = norm(c); if (k && !(k in map)) map[k] = j; });
+  const miss = ['destino', 'usina', 'risco', 'producao', 'fe'].filter(k => !(k in map));
+  if (miss.length) throw new Error('colunas faltando: ' + miss.join(', '));
+  const get = (r, k) => (k in map && r) ? r[map[k]] : '';
+  const recs = []; let ignored = 0;
+  for (let i = h + 1; i < rowsArr.length; i++) {
+    const r = rowsArr[i];
+    if (!r) continue;
+    const dest = String(get(r, 'destino') ?? '').trim();
+    if (!dest) continue;
+    const u = usinaKey(get(r, 'usina'));
+    const prod = parseNum(get(r, 'producao'));
+    const risco = parseNum(get(r, 'risco'));
+    if (!u || isNaN(prod) || isNaN(risco)) { ignored++; continue; }
+    const q = k => { const v = parseNum(get(r, k)); return isNaN(v) ? 0 : v; };
+    recs.push({
+      equip: String(get(r, 'equipamento') ?? '').trim(),
+      origem: String(get(r, 'origem') ?? '').trim(),
+      destino: dest, usina: u, producao: prod, risco,
+      fe: q('fe'), sio2: q('sio2'), p: q('p'), al2o3: q('al2o3'), mn: q('mn'), g1a: q('g1a'), ppc: q('ppc'),
+      obs: String(get(r, 'observacoes') ?? '').trim()
+    });
+  }
+  if (!recs.length) throw new Error('nenhum registro válido (Destino preenchido e Usina 1, 2 ou 3)');
+
+  let bs = null, fr = -1, cInf = -1;
+  for (let i = 0; i < rowsArr.length && fr < 0; i++) {
+    (rowsArr[i] || []).forEach((c, j) => { if (fr < 0 && norm(c) === 'riscoinf') { fr = i; cInf = j; } });
+  }
+  if (fr >= 0) {
+    let cSup = -1, cLab = -1;
+    rowsArr[fr].forEach((c, j) => { const k = norm(c); if (k === 'riscosup') cSup = j; if (k === 'taxaref') cLab = j; });
+    const list = [];
+    for (let i = fr + 1; i < Math.min(rowsArr.length, fr + 12); i++) {
+      const inf = parseNum((rowsArr[i] || [])[cInf]);
+      if (isNaN(inf)) break;
+      const sup = cSup >= 0 ? parseNum((rowsArr[i] || [])[cSup]) : NaN;
+      const lab = cLab >= 0 ? String((rowsArr[i] || [])[cLab] ?? '').trim() : '';
+      list.push({inf, sup: isNaN(sup) ? NaN : sup, label: lab || '—'});
+    }
+    if (list.length) bs = list.sort((a, b) => a.inf - b.inf);
+  }
+  return {records: recs, bands: bs, ignored};
+}
+
+function loadFile(file) {
+  const name = file.name;
+  const ext = (name.split('.').pop() || '').toLowerCase();
+  setStatus('Lendo ' + name + '…');
+  const reader = new FileReader();
+  if (ext === 'csv' || ext === 'txt') {
+    reader.onload = () => {
+      try {
+        const text = String(reader.result).replace(/^\uFEFF/, '');
+        applyImport(extract(parseCsv(text)), name);
+      } catch (err) { setStatus('Não foi possível importar ' + name + ': ' + err.message + '.', 'err'); }
+    };
+    reader.readAsText(file, 'utf-8');
+  } else if (['xlsx', 'xlsm'].includes(ext)) {
+    reader.onload = async () => {
+      try {
+        const {ordem, abas} = await readXlsx(reader.result);
+        const sheetsOrd = [...ordem].sort((a, b) => (a === 'Qualidade' ? -1 : b === 'Qualidade' ? 1 : 0));
+        let lastErr = null;
+        for (const sn of sheetsOrd) {
+          try {
+            const res = extract(abas[sn]);
+            if (abas['Observações']) obsRows = abas['Observações'];
+            if (abas['Reunião COI']) {
+              const raw = extractEsteril(abas['Reunião COI']);
+              const progMap = abas['Programado COI'] ? extractProgEst(abas['Programado COI']) : null;
+              ultimoEsteril = {raw, progMap, total: extractEstTotal(abas['Programado COI'] || [])};
+              esteril = buildEsteril(raw, progMap);
+            }
+            applyImport(res, name + ' · aba ' + sn);
+            return;
+          } catch (err) { lastErr = err; }
+        }
+        throw lastErr || new Error('nenhuma aba utilizável');
+      } catch (err) { setStatus('Não foi possível importar ' + name + ': ' + err.message + '.', 'err'); }
+    };
+    reader.readAsArrayBuffer(file);
+  } else if (ext === 'xls') {
+    setStatus('Arquivo .xls (formato antigo) não é suportado. Salve como .xlsx ou .csv e importe de novo.', 'err');
+  } else {
+    setStatus('Formato não suportado. Use .xlsx ou .csv.', 'err');
+  }
+}
+
+function dataDoArquivo(nome) {
+  const m = String(nome || '').match(/(\d{2})[_\-.](\d{2})[_\-.](\d{4})/);
+  const d = m ? `${m[1]}/${m[2]}/${m[3]}` : null;
+  return d && DATA_RE.test(d) ? d : null;
+}
+function linhaFonte() {
+  const base = sourceLabel.startsWith('Dados originais') ? 'Base: aba Qualidade' : 'Fonte: ' + sourceLabel;
+  return `${base} · Reunião D+1 ${dataD1}${fonteSalva ? ' · salvo neste navegador' : ''} · Campos editáveis; a segmentação por usina é fixa.`;
+}
+function aplicarDataD1(d) {
+  dataD1 = d;
+  try { localStorage.setItem(DATA_KEY, d); } catch (e) { /* sem gravação */ }
+  document.getElementById('data-d1').value = d;
+  if (!RO) document.getElementById('source-line').textContent = linhaFonte();
+}
+function persistirUltimo(res, label) {
+  try {
+    localStorage.setItem(ULTIMO_KEY, JSON.stringify({
+      label, records: res.records, bands: res.bands, obs: obsRows, esteril: ultimoEsteril, savedAt: new Date().toISOString()
+    }));
+  } catch (e) { /* sem gravação neste navegador */ }
+}
+function restaurarUltimo() {
+  let salvo = null;
+  try { salvo = JSON.parse(localStorage.getItem(ULTIMO_KEY) || 'null'); } catch (e) { salvo = null; }
+  if (!salvo || !Array.isArray(salvo.records)) return false;
+  records = salvo.records;
+  bands = salvo.bands ? salvo.bands.map(b => ({...b})) : DEFAULT.bands.map(b => ({...b}));
+  obsRows = salvo.obs || DEFAULT.obs || [];
+  ultimoEsteril = salvo.esteril || null;
+  esteril = ultimoEsteril ? buildEsteril(ultimoEsteril.raw, ultimoEsteril.progMap) : buildEsteril(DEFAULT.esteril || [], DEFAULT.progEst || null);
+  sourceLabel = salvo.label;
+  fonteSalva = true;
+  return true;
+}
+function applyImport(res, label) {
+  persistirUltimo(res, label);
+  records = res.records;
+  if (res.bands) bands = res.bands.map(b => ({...b}));
+  sourceLabel = label;
+  buildRows();
+  const first = USINAS.find(u => rows[u.key].length);
+  cur = first ? first.key : 'U1';
+  const usinasCount = USINAS.filter(u => rows[u.key].length).length;
+  setStatus(`Importado: ${records.length} registros em ${usinasCount} usina(s)` +
+            (res.bands ? ' · faixas de risco atualizadas' : ' · faixas de risco mantidas') +
+            (res.ignored ? ` · ${res.ignored} linha(s) ignorada(s)` : '') + '.', 'ok');
+  fonteSalva = false;
+  const dArq = dataDoArquivo(label);
+  if (dArq) aplicarDataD1(dArq);
+  document.getElementById('source-line').textContent = linhaFonte();
+  renderAll();
+}
+
+function buildRows() {
+  for (const u of USINAS) rows[u.key] = [];
+  for (const r of records) {
+    if (!rows[r.usina]) continue;
+    rows[r.usina].push({
+      uid: ++seq, equip: r.equip, origem: r.origem, producao: r.producao, prog: 'Sim', obs: r.obs || '',
+      hf: r.producao / 24, mh: 0, destino: r.destino, risco: r.risco, peso: r.risco,
+      fe: r.fe, sio2: r.sio2, p: r.p, al2o3: r.al2o3, mn: r.mn, g1a: r.g1a, ppc: r.ppc
+    });
+  }
+}
+
+// ---------- cálculos ----------
+function stats(list) {
+  const W = list.reduce((s, r) => s + tot(r), 0);
+  const wavg = (arr, k) => { const w = arr.reduce((s, r) => s + tot(r), 0); return w ? arr.reduce((s, r) => s + tot(r) * num(r[k]), 0) / w : 0; };
+  const blendW = list.filter(isBlend).reduce((s, r) => s + tot(r), 0);
+  const mhW = list.reduce((s, r) => s + num(r.mh), 0);
+  const prog = list.filter(r => r.prog === 'Sim');
+  const nao = list.filter(r => r.prog !== 'Sim');
+  return {
+    oferta: W, pblend: W ? blendW / W : 0, pmh: W ? mhW / W : 0,
+    producao: list.reduce((s, r) => s + num(r.producao), 0),
+    naoCount: nao.length, naoT: nao.reduce((s, r) => s + tot(r), 0),
+    risco: wavg(list, 'risco'),
+    planj: Q.map(q => wavg(list, q.k)),
+    prog: Q.map(q => wavg(prog, q.k))
+  };
+}
+
+function destinos(list) {
+  const m = new Map();
+  for (const r of list) {
+    const key = (r.destino || '').trim() || '—';
+    const t = tot(r);
+    if (!m.has(key)) { const e = {d: key, w: 0, prodT: 0, risco: 0}; QUAL.forEach(k => { e[k] = 0; }); m.set(key, e); }
+    const e = m.get(key);
+    e.w += t; e.prodT += num(r.producao); e.risco += t * num(r.risco);
+    QUAL.forEach(k => { e[k] += t * num(r[k]); });
+  }
+  return [...m.values()].map(e => {
+    const risco = e.w ? Math.round(e.risco / e.w * 1e6) / 1e6 : 0;
+    const out = {d: e.d, w: e.w, prodT: e.prodT, risco, taxa: taxaLabel(risco)};
+    QUAL.forEach(k => { out[k] = e.w ? e[k] / e.w : 0; });
+    return out;
+  }).sort((a, b) => b.w - a.w);
+}
+
+// ---------- média de cada coluna de qualidade por usina ----------
+function mediasOf(list) {
+  const n = list.length, out = {};
+  Q.forEach(q => { out[q.k] = n ? list.reduce((s, r) => s + num(r[q.k]), 0) / n : NaN; });
+  return out;
+}
+const fmtMed = (v, k) => isNaN(v) ? '—' : fmt(v, qd(k));
+
+// ---------- renderização da tela de trabalho ----------
+const GRID_HEAD = ['Acomp.','Equip.','Origem','Produção (t)','Prog. no D','Observações','Taxa HF','Taxa MH','Total','Destino','Risco','Taxa ABACO','Peso','Fe','SiO2','P','Al2O3','Mn','G1A','PPC'];
+
+function rowHTML(r) {
+  const blend = isBlend(r);
+  const qInputs = QUAL.map(k => {
+    const d = qd(k);
+    return `<td><input class="ed num" type="number" step="any" data-f="${k}" value="${inVal(r[k], d)}"></td>`;
+  }).join('');
+  return `<tr data-uid="${r.uid}" class="${r.prog === 'Sim' ? '' : 'nao'}">
+    <td class="ac ${blend ? 'g' : 'rk'}">${blend ? 'Blend' : 'Risco'}</td>
+    <td><input class="ed" data-f="equip" value="${esc(r.equip)}"></td>
+    <td><input class="ed" data-f="origem" value="${esc(r.origem)}"></td>
+    <td><input class="ed num" type="number" step="any" data-f="producao" value="${inVal(r.producao, 0)}"></td>
+    <td><select class="ed prg ${r.prog === 'Sim' ? 'yes' : 'nao'}" data-f="prog">
+          <option value="Sim" ${r.prog === 'Sim' ? 'selected' : ''}>Sim</option>
+          <option value="Não" ${r.prog !== 'Sim' ? 'selected' : ''}>Não</option></select></td>
+    <td><input class="ed" data-f="obs" value="${esc(r.obs)}" placeholder="Observação"></td>
+    <td><input class="ed num" type="number" step="any" data-f="hf" value="${inVal(r.hf, 0)}"></td>
+    <td><input class="ed num" type="number" step="any" data-f="mh" value="${inVal(r.mh, 0)}"></td>
+    <td class="calc" data-bind="total-${r.uid}">${fmt(tot(r), 0)}</td>
+    <td><input class="ed" data-f="destino" value="${esc(r.destino)}"></td>
+    <td><input class="ed num" type="number" step="any" data-f="risco" value="${inVal(r.risco, 1)}"></td>
+    <td class="taxa ${taxaCls(taxaLabel(num(r.risco)))}" data-bind="taxa-${r.uid}">${taxaLabel(num(r.risco))}</td>
+    <td><input class="ed num" type="number" step="any" data-f="peso" value="${inVal(r.peso, 2)}"></td>
+    ${qInputs}
+    <td><button class="del" type="button" data-del="${r.uid}" aria-label="Remover linha">×</button></td>
+  </tr>`;
+}
+
+function gridHTML(list) {
+  const head = `<thead><tr>${GRID_HEAD.map(h => `<th>${h}</th>`).join('')}<th></th></tr></thead>`;
+  const span = GRID_HEAD.length + 1;
+  const blend = list.filter(isBlend), risk = list.filter(r => !isBlend(r));
+  let body = `<tr class="grp g"><td colspan="${span}">Oferta de Blend (Químico e Físico)</td></tr>`;
+  body += blend.map(rowHTML).join('') || `<tr><td colspan="${span}" class="empty">Sem blend nesta usina</td></tr>`;
+  body += `<tr class="grp r"><td colspan="${span}">Oferta de Minério de Risco (físico e químico)</td></tr>`;
+  body += risk.map(rowHTML).join('') || `<tr><td colspan="${span}" class="empty">Sem minério de risco nesta usina</td></tr>`;
+  const med = mediasOf(list);
+  body += `<tr class="media"><td colspan="12">Média da usina</td>${Q.map(q => `<td class="calc" data-bind="media-${q.k}">${fmtMed(med[q.k], q.k)}</td>`).join('')}<td></td></tr>`;
+  return head + `<tbody>${body}</tbody>`;
+}
+
+function destHTML(ds) {
+  if (!ds.length) return `<tbody><tr><td class="empty">Sem destinos</td></tr></tbody>`;
+  const cab = ['Destino', 'Produção D+1 (t)', 'Programado (t/h)', 'Risco', 'Fe', 'SiO2', 'P', 'Al2O3', 'Mn', 'G1A', 'PPC', 'Taxa Calculada'];
+  return `<thead><tr>${cab.map(c => `<th>${c}</th>`).join('')}</tr></thead>
+    <tbody>${ds.map(d => `<tr><td>${esc(d.d)}</td><td class="num">${fmt(d.prodT ?? 0, 0)}</td><td class="num">${fmt(d.w, 0)}</td><td>${fmt(d.risco, 1)}</td>
+      ${QUAL.map(k => `<td class="num">${fmt(d[k] ?? 0, qd(k))}</td>`).join('')}
+      <td class="taxa ${d.w ? taxaCls(d.taxa) : ''}">${d.w ? esc(d.taxa) : '—'}</td></tr>`).join('')}</tbody>`;
+}
+
+function sumHTML(st) {
+  return `<thead><tr><th></th>${Q.map(q => `<th>${q.l}</th>`).join('')}</tr></thead>
+    <tbody>
+      <tr class="o"><th>Qual. Planj.</th>${st.planj.map((v, i) => `<td>${fmt(v, qd(Q[i].k))}</td>`).join('')}</tr>
+      <tr class="c"><th>Qual. Prog</th>${st.prog.map((v, i) => `<td>${fmt(v, qd(Q[i].k))}</td>`).join('')}</tr>
+    </tbody>`;
+}
+
+function renderTabs() {
+  document.getElementById('tabs').innerHTML = USINAS.map(u =>
+    `<button type="button" role="tab" data-usina="${u.key}" aria-selected="${u.key === cur}">${u.nome} (${rows[u.key].length} linhas)</button>`).join('');
+}
+
+function renderCards() {
+  document.getElementById('cards').innerHTML = `
+    <div class="card o"><span>Produção D+1 (t)</span><strong data-bind="c-prod"></strong></div>
+    <div class="card o"><span>Programa D+1 - (t/h)</span><strong data-bind="c-hora"></strong></div>
+    <div class="card"><span>Oferta - (t/h)</span><strong data-bind="c-oferta"></strong></div>
+    <div class="card r"><span>Não programado (t/h)</span><strong data-bind="c-nao"></strong><em data-bind="c-naocount" style="font-size:12px;font-style:normal"></em></div>
+    <div class="card"><span>Programa (kt/h)</span><input id="prog-input" type="number" step="any" value="${programa[cur] ?? ''}" placeholder="0"></div>
+    <div class="card"><span>% Blend / Vol. Manus.</span><strong data-bind="c-pblend"></strong></div>
+    <div class="card"><span>Risco médio ponderado</span><strong data-bind="c-risco"></strong></div>
+    <div class="card"><span>Fe planejado</span><strong data-bind="c-fe"></strong></div>`;
+}
+
+function renderBands() {
+  document.getElementById('bands').innerHTML = `
+    <thead><tr><th>Faixa</th><th>Risco Inf</th><th>Risco Sup</th><th>Taxa_ref</th></tr></thead>
+    <tbody>${bands.map((b, i) => `<tr>
+      <td>${i + 1}</td>
+      <td><input class="ed" type="number" step="any" data-band="${i}" data-bf="inf" value="${inVal(b.inf, 1)}"></td>
+      <td class="calc">${i < bands.length - 1 ? fmt(bands[i + 1].inf, 1) : '—'}</td>
+      <td><input class="ed lbl ${taxaCls(b.label)}" type="text" data-band="${i}" data-bf="label" value="${esc(b.label)}"></td>
+    </tr>`).join('')}</tbody>`;
+}
+
+function renderAll() {
+  const u = USINAS.find(x => x.key === cur);
+  renderTabs();
+  renderCards();
+  document.getElementById('band-title').textContent = `Oferta de ROM ${u.titulo}`;
+  document.getElementById('grid').innerHTML = gridHTML(rows[cur]);
+  renderBands();
+  renderSide();
+  renderEst();
+  fitAll();
+  carregarNotasUsina();
+  markReadOnly();
+  scheduleSync();
+}
+
+function renderSide() {
+  const st = stats(rows[cur]);
+  setBind('c-prod', fmt(st.producao, 0));
+  setBind('c-hora', fmt(st.producao / 24, 0));
+  setBind('c-oferta', fmt(st.oferta, 0));
+  setBind('c-nao', fmt(st.naoT, 0));
+  setBind('c-naocount', st.naoCount ? `${st.naoCount} frente(s) não programada(s)` : 'nenhuma frente não programada');
+  setBind('c-pblend', fmt(st.pblend * 100, 0) + '%');
+  setBind('c-risco', fmt(st.risco, 1));
+  setBind('c-fe', fmt(st.planj[1], 1));
+  const med = mediasOf(rows[cur]);
+  Q.forEach(q => setBind('media-' + q.k, fmtMed(med[q.k], q.k)));
+  document.getElementById('sum').innerHTML = sumHTML(st);
+  document.getElementById('dest').innerHTML = destHTML(destinos(rows[cur]));
+
+  const dAll = destinos(allRows());
+  document.getElementById('destall').innerHTML = destHTML(dAll);
+  const flexRows = FLEX.map(n => dAll.find(d => chaveDestino(d.d) === chaveDestino(n)) || {d: n, w: 0, risco: 0, taxa: '—'});
+  document.getElementById('flex').innerHTML = destHTML(flexRows);
+
+  const cs = stats(allRows());
+  const progTotal = USINAS.reduce((s, u) => s + num(programa[u.key]), 0);
+  document.getElementById('cons').innerHTML = `
+    <thead><tr><th>Produção D+1 (t)</th><th>Programa D+1 - (t/h)</th><th>Oferta Total (t/h)</th><th>Programa Total (kt/h)</th><th>% Blend</th><th>Risco médio</th></tr></thead>
+    <tbody><tr class="kpi"><td>${fmt(cs.producao, 0)}</td><td>${fmt(cs.producao / 24, 0)}</td><td class="orange">${fmt(cs.oferta, 0)}</td><td>${fmt(progTotal, 1)}</td><td>${fmt(cs.pblend * 100, 0)}%</td><td>${fmt(cs.risco, 1)}</td></tr></tbody>
+    <thead><tr><th></th>${Q.map(q => `<th>${q.l}</th>`).join('')}</tr></thead>
+    <tbody>
+      <tr class="o"><th>Qual. Planj.</th>${cs.planj.map((v, i) => `<td>${fmt(v, qd(Q[i].k))}</td>`).join('')}</tr>
+      <tr class="c"><th>Qual. Prog</th>${cs.prog.map((v, i) => `<td>${fmt(v, qd(Q[i].k))}</td>`).join('')}</tr>
+    </tbody>`;
+  if (!document.getElementById('pres').hidden) renderPres();
+  scheduleSync();
+}
+
+// ---------- modo apresentação (slide 16:9) ----------
+function slideHTML(k) {
+  const u = USINAS.find(x => x.key === k);
+  const list = rows[k];
+  const st = stats(list);
+  const blend = list.filter(isBlend), risk = list.filter(r => !isBlend(r));
+  const sRow = r => `<tr class="${r.prog === 'Sim' ? '' : 'nao'}">
+      <td class="ac ${isBlend(r) ? 'g' : 'rk'}">${isBlend(r) ? 'Blend' : 'Risco'}</td>
+      <td>${esc(r.equip)}</td><td class="obs">${esc(r.origem)}</td><td>${fmt(r.producao, 0)}</td>
+      <td class="${r.prog === 'Sim' ? '' : 'pflag'}">${r.prog}</td>
+      <td class="obs">${esc(r.obs)}</td>
+      <td>${fmt(r.hf, 0)}</td><td>${fmt(r.mh, 0)}</td><td>${fmt(tot(r), 0)}</td>
+      <td>${esc(r.destino)}</td><td>${fmt(r.risco, 1)}</td><td class="taxa ${taxaCls(taxaLabel(num(r.risco)))}">${esc(taxaLabel(num(r.risco)))}</td>
+      <td>${fmt(r.peso, 1)}</td>${QUAL.map(q => `<td>${fmt(r[q], qd(q))}</td>`).join('')}
+    </tr>`;
+  const grp = (cls, txt) => `<tr class="grp ${cls}"><td colspan="${GRID_HEAD.length}">${txt}</td></tr>`;
+  const gridRows = grp('g', 'Oferta de Blend (Químico e Físico)') + (blend.map(sRow).join('') || '<tr><td colspan="20">—</td></tr>')
+                 + grp('r', 'Oferta de Minério de Risco (físico e químico)') + (risk.map(sRow).join('') || '<tr><td colspan="20">—</td></tr>');
+  const medS = mediasOf(list);
+  const mcell = (txt, extra = '') => `<td style="font-weight:700;background:#E6F2F1"${extra}>${txt}</td>`;
+  const mediaRow = `<tr>${mcell('Média da usina', ' colspan="12"')}${Q.map(q => mcell(fmtMed(medS[q.k], q.k))).join('')}</tr>`;
+  const dest = destinos(list);
+  const progTxt = programa[k] ? `Programa: ${fmt(programa[k], 1)} kt/h` : 'Programa: não informado';
+  return `
+  <div class="s-top">
+    <h1>Oferta de ROM — ${u.nome} (${u.titulo})</h1>
+    <div class="s-date">Reunião D+1 · ${esc(dataD1)} · ${progTxt}</div>
+  </div>
+  <div class="s-kpis">
+    <div class="k o"><span>Produção D+1</span><strong>${fmt(st.producao, 0)} t</strong></div>
+    <div class="k o"><span>Programa D+1 - (t/h)</span><strong>${fmt(st.producao / 24, 0)} t/h</strong></div>
+    <div class="k"><span>Oferta - (t/h)</span><strong>${fmt(st.oferta, 0)} t/h</strong></div>
+    <div class="k r"><span>Não programado</span><strong>${fmt(st.naoT, 0)} t/h</strong><em>${st.naoCount} frente(s)</em></div>
+    <div class="k"><span>% Blend</span><strong>${fmt(st.pblend * 100, 0)}%</strong></div>
+    <div class="k"><span>Risco médio</span><strong>${fmt(st.risco, 1)}</strong></div>
+  </div>
+  <div class="s-grid ${list.length > 13 ? 'tight' : list.length > 9 ? 'compact' : ''}">
+    <table>
+      <thead><tr>${GRID_HEAD.map(h => `<th>${h}</th>`).join('')}</tr></thead>
+      <tbody>${gridRows}${mediaRow}</tbody>
+    </table>
+  </div>
+  <div class="s-bottom" style="grid-template-columns:1.3fr 1fr 0.8fr 1.2fr">
+    <div>
+      <h3>Qualidade — planejada e programada</h3>
+      <table>
+        <thead><tr><th></th>${Q.slice(1).map(q => `<th>${q.l}</th>`).join('')}</tr></thead>
+        <tbody>
+          <tr class="o"><th>Qual. Planj.</th>${st.planj.slice(1).map((v, i) => `<td>${fmt(v, qd(Q[i + 1].k))}</td>`).join('')}</tr>
+          <tr class="c"><th>Qual. Prog</th>${st.prog.slice(1).map((v, i) => `<td>${fmt(v, qd(Q[i + 1].k))}</td>`).join('')}</tr>
+        </tbody>
+      </table>
+    </div>
+    <div>
+      <h3>Destinos</h3>
+      <table>
+        <thead><tr><th>Destino</th><th>t/h</th><th>Risco</th><th>Taxa</th></tr></thead>
+        <tbody>${dest.length ? dest.map(d => `<tr><td>${esc(d.d)}</td><td>${fmt(d.w, 0)}</td><td>${fmt(d.risco, 1)}</td><td class="taxa ${taxaCls(d.taxa)}">${esc(d.taxa)}</td></tr>`).join('') : '<tr><td colspan="4">—</td></tr>'}</tbody>
+      </table>
+    </div>
+    <div>
+      <h3>Faixas de risco</h3>
+      <table>
+        <thead><tr><th>Risco Inf</th><th>Taxa_ref</th></tr></thead>
+        <tbody>${bands.map(b => `<tr><td>${fmt(b.inf, 1)}</td><td class="${taxaCls(b.label)}">${esc(b.label)}</td></tr>`).join('')}</tbody>
+      </table>
+    </div>
+    ${notasBox('Anotações — ' + u.nome, lerNotas(notasKey(k)))}
+  </div>
+  <div class="s-foot">Produção por hora = Produção D+1 ÷ 24. Taxa ABACO pela faixa do Risco (Risco Inf ≤ Risco &lt; próximo Risco Inf). Linhas em vermelho claro: frentes não programadas.</div>`;
+}
+
+function slideEsterilHTML() {
+  const rows = esteril;
+  const soma = a => a.reduce((s, r) => s + num(r.oferta), 0);
+  const sim = rows.filter(r => r.prog === 'Sim'), nao = rows.filter(r => r.prog !== 'Sim');
+  const compact = rows.length > 13 ? 'tight' : rows.length > 9 ? 'compact' : '';
+  const grande = rows.length <= 10;
+  const alt = grande ? 'height:48px' : '';
+  const linha = r => `<tr class="${r.prog === 'Sim' ? '' : 'nao'}" style="${alt}">
+      <td>${esc(r.mina)}</td><td>${esc(r.equip)}</td><td class="obs">${esc(r.origem)}</td>
+      <td class="obs" style="max-width:760px">${esc(r.obs)}</td><td>${fmt(num(r.oferta), 0)}</td>
+      <td class="${r.prog === 'Sim' ? 'ac g' : 'ac rk'}">${esc(r.prog)}</td></tr>`;
+  return `
+  <div class="s-top" style="background:#005EA4"><h1 style="color:#FFFFFF">Movimentação de Estéril</h1>
+    <div class="s-date" style="color:#FFFFFF">Reunião D+1 · ${esc(dataD1)} · ${rows.length} linhas</div></div>
+  <div class="s-kpis">
+    <div class="k o"><span>Produção D+1</span><strong>${esterilTotalD1() == null ? '—' : fmt(esterilTotalD1(), 0) + ' t'}</strong></div>
+    <div class="k o"><span>Programa D+1</span><strong>${esterilTotalD1() == null ? '—' : fmt(esterilTotalD1() / 24, 0) + ' t/h'}</strong></div>
+    <div class="k"><span>Oferta</span><strong>${fmt(soma(sim), 0)} t/h</strong></div>
+    <div class="k r"><span>Não programado</span><strong>${fmt(soma(nao), 0)} t/h</strong><em>${nao.length} frente(s)</em></div>
+    <div class="k"><span>Oferta Total</span><strong>${fmt(soma(rows), 0)} t/h</strong></div>
+    <div class="k"><span>Linhas</span><strong>${rows.length}</strong></div>
+  </div>
+  <div class="s-grid ${compact}"><table style="font-size:${grande ? 18 : 15}px">
+    <thead><tr><th>Mina</th><th>Equipamento</th><th>Origem</th><th>Observação</th><th>Oferta (t/h)</th><th>Programado</th></tr></thead>
+    <tbody>${rows.map(linha).join('') || '<tr><td colspan="6">Sem linhas de estéril</td></tr>'}</tbody>
+  </table></div>
+  ${notasBox('Anotações — Movimentação de Estéril', lerNotas(NOTAS_EST_KEY), 'height:170px')}
+  <div class="s-foot">Oferta (t/h) = produção D+1 do estéril ÷ 24, quando não editada. Programado: Sim (verde) ou Não (vermelho). Fonte: aba Reunião COI e Programado COI.</div>`;
+}
+function taxaInline(label) {
+  const c = taxaCls(label);
+  return {'tx-g': 'background:#00B050;color:#FFFFFF', 'tx-y': 'background:#FFD54F;color:#272833', 'tx-r': 'background:#FF7171;color:#272833'}[c] || 'background:#FFFFFF;color:#272833';
+}
+function slideGeralHTML() {
+  // fonte automática: a maior que cabe nas três usinas, pelo total de linhas de tabela
+  const linhasDe = u => {
+    const l = rows[u.key], d = Math.min(6, destinos(l).length);
+    const nb = l.filter(isBlend).length;
+    const vazios = (nb ? 0 : 1) + (l.length - nb ? 0 : 1);   // grupos sem frente mostram uma linha "—"
+    return 1.9 + 2.5 + (l.length + 4 + vazios) + Math.max(d + 3, 5) + 2.2;
+  };
+  const totalLinhas = USINAS.reduce((s, u) => s + linhasDe(u), 0);
+  const GZ_FATOR = 1.26;
+  const fonteGz = Math.max(9.5, Math.min(16, 968 / (totalLinhas * GZ_FATOR)));
+  const bloco = u => {
+    const k = u.key, list = rows[k], st = stats(list), medS = mediasOf(list);
+    const dest = destinos(list).slice(0, 6);
+    const blend = list.filter(isBlend), risk = list.filter(r => !isBlend(r));
+    const compacto = (list.length > 9 || dest.length > 5) ? ' gz-c' : '';
+    const sRow = r => `<tr${r.prog === 'Sim' ? '' : ' style="background:#FCE4E4"'}>
+      <td style="${isBlend(r) ? 'background:#00B050;color:#272833' : 'background:#FF0000;color:#FFFFFF'};font-weight:700">${isBlend(r) ? 'Blend' : 'Risco'}</td>
+      <td>${esc(r.equip)}</td><td>${esc(r.origem)}</td><td>${fmt(r.producao, 0)}</td>
+      <td${r.prog === 'Sim' ? '' : ' style="background:#FF0000;color:#FFFFFF;font-weight:700"'}>${esc(r.prog)}</td>
+      <td style="text-align:left;max-width:190px;overflow:hidden;text-overflow:ellipsis">${esc(r.obs)}</td>
+      <td>${fmt(r.hf, 0)}</td><td>${fmt(r.mh, 0)}</td><td>${fmt(tot(r), 0)}</td>
+      <td>${esc(r.destino)}</td><td>${fmt(r.risco, 1)}</td>
+      <td style="${taxaInline(taxaLabel(num(r.risco)))};font-weight:700">${esc(taxaLabel(num(r.risco)))}</td>
+      <td>${fmt(r.peso, 1)}</td>${QUAL.map(q => `<td>${fmt(r[q], qd(q))}</td>`).join('')}</tr>`;
+    const grp = (bg, fg, txt) => `<tr><td colspan="20" style="background:${bg};color:${fg};font-weight:700">${txt}</td></tr>`;
+    const corpo = grp('#00B050', '#272833', 'Oferta de Blend (Químico e Físico)')
+      + (blend.map(sRow).join('') || '<tr><td colspan="20">—</td></tr>')
+      + grp('#FF0000', '#FFFFFF', 'Oferta de Minério de Risco (físico e químico)')
+      + (risk.map(sRow).join('') || '<tr><td colspan="20">—</td></tr>');
+    const mcell = (txt, extra = '') => `<td style="font-weight:700;background:#E6F2F1"${extra}>${txt}</td>`;
+    const media = `<tr>${mcell('Média da usina', ' colspan="12"')}${Q.map(q => mcell(fmtMed(medS[q.k], q.k))).join('')}</tr>`;
+    const progTxt = programa[k] ? `Programa: ${fmt(programa[k], 1)} kt/h` : 'Programa: não informado';
+    const nota = lerNotas(notasKey(k));
+    return `<div class="gz-blk${compacto}" style="--f:${fonteGz.toFixed(2)};flex:${linhasDe(u).toFixed(2)} 1 0">
+      <div class="gz-top"><b>Oferta de ROM — ${esc(u.nome)} (${esc(u.titulo)})</b><span>Reunião D+1 · ${esc(dataD1)} · ${progTxt}</span></div>
+      <div class="gz-kpis">
+        <div class="gz-k o"><span>Produção D+1</span><strong>${fmt(st.producao, 0)} t</strong></div>
+        <div class="gz-k o"><span>Programa D+1 - (t/h)</span><strong>${fmt(st.producao / 24, 0)} t/h</strong></div>
+        <div class="gz-k"><span>Oferta - (t/h)</span><strong>${fmt(st.oferta, 0)} t/h</strong></div>
+        <div class="gz-k r"><span>Não programado · ${st.naoCount} frente(s)</span><strong>${fmt(st.naoT, 0)} t/h</strong></div>
+        <div class="gz-k"><span>% Blend</span><strong>${fmt(st.pblend * 100, 0)}%</strong></div>
+        <div class="gz-k"><span>Risco médio</span><strong>${fmt(st.risco, 1)}</strong></div>
+      </div>
+      <table class="gz-t"><thead><tr>${GRID_HEAD.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${corpo}${media}</tbody></table>
+      <div class="gz-bot">
+        <div><h4>Qualidade — planejada e programada</h4><table>
+          <thead><tr><th></th>${Q.slice(1).map(q => `<th>${q.l}</th>`).join('')}</tr></thead>
+          <tbody><tr style="background:#E6F2F1;font-weight:700"><td>Qual. Planj.</td>${st.planj.slice(1).map((v, n) => `<td>${fmt(v, qd(Q[n + 1].k))}</td>`).join('')}</tr>
+          <tr style="background:#F7F7F7;font-weight:700"><td>Qual. Prog</td>${st.prog.slice(1).map((v, n) => `<td>${fmt(v, qd(Q[n + 1].k))}</td>`).join('')}</tr></tbody></table></div>
+        <div><h4>Destinos</h4><table>
+          <thead><tr><th>Destino</th><th>t/h</th><th>Risco</th><th>Taxa</th></tr></thead>
+          <tbody>${dest.length ? dest.map(d => `<tr><td>${esc(d.d)}</td><td>${fmt(d.w, 0)}</td><td>${fmt(d.risco, 1)}</td><td style="${taxaInline(d.taxa)};font-weight:700">${esc(d.taxa)}</td></tr>`).join('') : '<tr><td colspan="4">—</td></tr>'}</tbody></table></div>
+        <div><h4>Faixas de risco</h4><table>
+          <thead><tr><th>Risco Inf</th><th>Taxa_ref</th></tr></thead>
+          <tbody>${bands.map(b => `<tr><td>${fmt(b.inf, 1)}</td><td style="${taxaInline(b.label)};font-weight:700">${esc(b.label)}</td></tr>`).join('')}</tbody></table></div>
+        <div class="gz-n"><h4>Anotações — ${esc(u.nome)}</h4><div class="gz-nt">${nota ? esc(nota) : '<em>Sem anotações</em>'}</div></div>
+      </div>
+    </div>`;
+  };
+  const simE = esteril.filter(r => r.prog === 'Sim').reduce((s, r) => s + num(r.oferta), 0);
+  const naoE = esteril.filter(r => r.prog !== 'Sim').reduce((s, r) => s + num(r.oferta), 0);
+  const totOferta = USINAS.reduce((a, u) => a + stats(rows[u.key]).oferta, 0);
+  const totPrograma = USINAS.reduce((a, u) => a + num(programa[u.key]), 0);
+  const stT = stats(allRows());
+  const totBar = `<div class="gz-tot"><b>Total — Usinas 01 + 02 + 03</b>
+    <span>Produção D+1: <strong>${fmt(stT.producao, 0)} t</strong></span>
+    <span>Programa D+1 - (t/h): <strong>${fmt(stT.producao / 24, 0)} t/h</strong></span>
+    <span>Oferta - (t/h): <strong>${fmt(stT.oferta, 0)} t/h</strong></span>
+    <span>Não programado: <strong class="gz-n0">${fmt(stT.naoT, 0)} t/h</strong></span>
+    <span>% Blend: <strong>${fmt(stT.pblend * 100, 0)}%</strong></span>
+    <span>Risco médio: <strong>${fmt(stT.risco, 1)}</strong></span>
+    <span>Fe planejado: <strong>${fmt(stT.planj[1], 1)}</strong></span></div>`;
+  return `<style>
+    .sl .gz-tot{flex:0 0 auto;display:flex;align-items:center;gap:20px;background:#272833;color:#FFFFFF;border-radius:6px;padding:4px 16px;font-size:17px;white-space:nowrap}
+    .sl .gz-tot b{font-size:20px;margin-right:auto}
+    .sl .gz-tot strong{color:#FFD54F;font-size:21px;margin-left:4px}
+    .sl:has(> .gz-blk){padding:12px 20px;gap:8px}
+    .sl .gz-blk{flex:1 1 0;min-height:0;display:flex;flex-direction:column;gap:3px;overflow:hidden;border:1px solid #E6E7E8;border-radius:6px;padding:4px;background:#FFFFFF}
+    .sl .gz-top{background:#007E7A;color:#FFFFFF;display:flex;justify-content:space-between;align-items:center;padding:2px 12px;border-radius:4px;flex:0 0 auto}
+    .sl .gz-top b{font-size:calc(var(--f) * 1px + 6px)}
+    .sl .gz-top span{font-size:calc(var(--f) * 1px)}
+    .sl .gz-kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;flex:0 0 auto}
+    .sl .gz-k{border:1px solid #E6E7E8;border-radius:4px;padding:1px 8px;background:#F7F7F7}
+    .sl .gz-k.o{background:#E6F2F1}
+    .sl .gz-k.r{background:#FCE4E4;border-color:#FF0000}
+    .sl .gz-k span{display:block;font-size:calc(var(--f) * 1px - 2.5px);text-transform:uppercase;color:#555555;letter-spacing:.2px}
+    .sl .gz-k strong{display:block;font-size:calc(var(--f) * 1px + 5px);color:#272833;line-height:1.1}
+    .sl .gz-t{width:100%;border-collapse:collapse;font-size:calc(var(--f) * 1px);flex:0 0 auto}
+    .sl .gz-t th{background:#007E7A;color:#FFFFFF;padding:1px 3px;font-size:calc(var(--f) * 1px - 1px);border:1px solid #007E7A;text-align:center}
+    .sl .gz-t td{padding:0 3px;border:1px solid #E6E7E8;text-align:center;white-space:nowrap;color:#272833;line-height:1.18}
+    .sl .gz-bot{display:grid;grid-template-columns:1.3fr 1.2fr .8fr 1.2fr;gap:8px;flex:1 1 auto;min-height:0;overflow:hidden}
+    .sl .gz-bot h4{margin:0 0 1px;background:#E6F2F1;color:#272833;font-size:calc(var(--f) * 1px - .5px);text-align:center;padding:1px}
+    .sl .gz-bot table{width:100%;border-collapse:collapse;font-size:calc(var(--f) * 1px - .5px)}
+    .sl .gz-bot th{background:#007E7A;color:#FFFFFF;padding:1px 3px;border:1px solid #007E7A;text-align:center;font-size:calc(var(--f) * 1px - 1px);font-weight:700}
+    .sl .gz-bot td{padding:0 3px;border:1px solid #E6E7E8;text-align:center;color:#272833;line-height:1.08;white-space:nowrap}
+    .sl .gz-n{border:1px solid #E6E7E8;border-radius:4px;padding:2px 6px;overflow:hidden}
+    .sl .gz-nt{font-size:calc(var(--f) * 1px - .5px);white-space:pre-wrap;color:#272833;overflow:hidden}
+  </style>
+  ${totBar}
+  ${USINAS.map(bloco).join('')}
+  <div class="s-foot" style="font-size:11px">Movimentação de estéril: programado ${fmt(simE, 0)} t/h · não programado ${fmt(naoE, 0)} t/h. Produção por hora = Produção D+1 ÷ 24. Taxa ABACO pela faixa do Risco. Linhas em vermelho claro: frentes não programadas.</div>`;
+}
+function slideAtual() { return presView === 'GERAL' ? slideGeralHTML() : presView === 'EST' ? slideEsterilHTML() : slideHTML(cur); }
+
+function renderPres() {
+  document.getElementById('slide').innerHTML = slideAtual();
+  document.querySelectorAll('#pres-tabs [data-pu]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.pu === presView)));
+}
+function fitPres() {
+  const st = document.getElementById('pres-stage');
+  const s = Math.min(st.clientWidth / 1920, st.clientHeight / 1080);
+  document.getElementById('pres-scale').style.setProperty('--s', s > 0 ? s : 0.5);
+}
+function openPres(view) {
+  presView = view || cur;
+  document.getElementById('pres').hidden = false;
+  document.body.style.overflow = 'hidden';
+  renderPres(); fitPres();
+}
+function closePres() {
+  document.getElementById('pres').hidden = true;
+  document.body.style.overflow = '';
+  document.getElementById('pres-msg').textContent = '';
+}
+function setPresUsina(k) {
+  presView = k;
+  if (k !== 'EST' && k !== 'GERAL') { cur = k; renderAll(); }
+  renderPres();
+}
+
+async function getDownloads() {
+  try {
+    if (window.claude && typeof window.claude.use === 'function') return await window.claude.use('downloads');
+  } catch (e) { /* sem capacidade */ }
+  return null;
+}
+
+function showImgFallback(url) {
+  showImg(url, 'Não foi possível salvar o arquivo diretamente. Clique com o botão direito na imagem e escolha “Salvar imagem como”.');
+}
+function showImg(url, texto) {
+  document.getElementById('imgm-txt').textContent = texto;
+  document.getElementById('imgm-img').classList.remove('zoom');
+  document.getElementById('imgm-img').src = url;
+  document.getElementById('imgm').hidden = false;
+}
+
+const EXTRA_TX_CSS = '.tx-g{background:#00B050 !important;color:#FFFFFF !important}.tx-y{background:#FFD54F !important;color:#272833 !important}.tx-r{background:#FF7171 !important;color:#272833 !important}';
+async function gerarPNG(largura) {
+  const w = largura, h = largura * 9 / 16;
+  const css = document.getElementById('slide-css').textContent + EXTRA_TX_CSS;
+  const html = slideAtual();
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 1920 1080">` +
+    `<foreignObject x="0" y="0" width="1920" height="1080"><div xmlns="http://www.w3.org/1999/xhtml"><style>${css}</style><div class="sl">${html}</div></div></foreignObject></svg>`;
+  const img = new Image();
+  const url = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+  await new Promise((res, rej) => { img.onload = res; img.onerror = () => rej(new Error('render')); img.src = url; });
+  const canvas = document.createElement('canvas');
+  canvas.width = w; canvas.height = h;
+  const ctx = canvas.getContext('2d');
+  ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, w, h);
+  ctx.drawImage(img, 0, 0, w, h);
+  return await new Promise((res, rej) => canvas.toBlob(b => b ? res(b) : rej(new Error('blob')), 'image/png'));
+}
+const nomeBaseImagem = () => `REO-Reunião de Estratégia-Operacional-COI (Reunião D+1 ${dataD1.replace(/\//g, '-')})` + (presView === 'GERAL' ? ' - Visão geral' : presView === 'EST' ? ' - Estéril' : ` - ${(USINAS.find(x => x.key === cur) || {}).nome || cur}`).replace(/[^\p{L}\p{N} ._()+-]/gu, '');
+
+async function savePng() {
+  const msg = document.getElementById('pres-msg');
+  const oito = document.getElementById('pres-res').value === '8k';
+  let largura = oito ? 7680 : 3840, sufixo = oito ? '8k' : '4k';
+  msg.textContent = `Gerando imagem ${oito ? '8K' : '4K'}…`;
+  try {
+    let blob;
+    try { blob = await gerarPNG(largura); }
+    catch (e) {
+      if (largura <= 3840) throw e;
+      largura = 3840; sufixo = '4k';
+      msg.textContent = 'O navegador não suportou 8K. Gerando em 4K…';
+      blob = await gerarPNG(largura);
+    }
+    const filename = `${nomeBaseImagem()} - ${sufixo.toUpperCase()}.png`;
+    const dl = await getDownloads();
+    if (dl) {
+      try {
+        await dl.save({filename, data: blob});
+        msg.textContent = 'Imagem salva.';
+        return;
+      } catch (e) {
+        if (e && e.code === 'declined') { msg.textContent = 'Salvamento cancelado.'; return; }
+      }
+    }
+    const r = await entregarArquivo(blob, filename);
+    if (r === 'salvo') { msg.textContent = 'Imagem salva.'; return; }
+    if (r === 'cancelado') { msg.textContent = 'Salvamento cancelado.'; return; }
+    msg.textContent = '';
+    showImgFallback(URL.createObjectURL(blob));
+  } catch (err) {
+    msg.textContent = 'Não foi possível gerar a imagem neste navegador.';
+  }
+}
+
+async function verImagem() {
+  const msg = document.getElementById('pres-msg');
+  msg.textContent = 'Gerando prévia…';
+  try {
+    const blob = await gerarPNG(3840);
+    msg.textContent = '';
+    showImg(URL.createObjectURL(blob), 'Prévia da imagem em 4K. Clique na imagem para ampliar ou reduzir. Para salvar, feche e use Salvar imagem.');
+  } catch (err) {
+    msg.textContent = 'Não foi possível gerar a prévia neste navegador.';
+  }
+}
+
+// ---------- modo convidado / publicação ----------
+const hora = d => new Date(d).toLocaleTimeString('pt-BR', {hour: '2-digit', minute: '2-digit', second: '2-digit'});
+const setShareStatus = (msg, erro = false) => { document.getElementById('share-status').textContent = erro ? msg : ''; };
+const setRoStatus = (msg, bad) => {
+  const el = document.getElementById('ro-status'); el.textContent = msg;
+  document.getElementById('ro-banner').classList.toggle('bad', !!bad);
+};
+function markReadOnly() {
+  if (!RO) return;
+  // na visualização de convidados, campos viram texto simples (não editáveis)
+  document.querySelectorAll('#grid button, #bands input, #est-grid button').forEach(el => el.disabled = true);
+  document.querySelectorAll('#grid input, #grid select, #cards input, #est-grid input, #est-grid select').forEach(el => {
+    const span = document.createElement('span');
+    span.className = 'ro-val ' + el.className.replace(/\bed\b/g, '').trim();
+    span.textContent = el.id === 'prog-input' ? (el.value === '' ? '—' : fmt(parse(el.value), 1)) : (el.value || '');
+    el.replaceWith(span);
+  });
+}
+
+function syncKey() { return JSON.stringify({o: sourceLabel, b: bands, p: programa, u: rows, e: esteril, d: dataD1}); }
+
+async function pushSnapshot(force) {
+  if (!db || RO) return;
+  const key = syncKey();
+  if (!force && key === lastSaved) return;
+  if (writing) { pendingWrite = true; return; }
+  writing = true;
+  setShareStatus('Publicando para convidados…');
+  try {
+    await db.doc(DOC_PATH).set({
+      versao: 1, publicadoEm: new Date().toISOString(), origem: sourceLabel,
+      bandas: bands, programa: programa, usinas: rows, dataD1,
+      esteril: esteril.map(r => ({mina: r.mina, equip: r.equip, origem: r.origem, obs: r.obs, oferta: r.oferta, ofTxt: r.ofTxt, prog: r.prog}))
+    });
+    lastSaved = key;
+    setShareStatus('Publicado para convidados às ' + hora(Date.now()) + (autoSync ? ' · atualização automática ligada' : ' · atualização automática desligada'));
+  } catch (e) {
+    setShareStatus('Não foi possível publicar (' + (e && e.code ? e.code : 'erro') + ')' + (e && e.message ? ': ' + e.message : '.'), true);
+  } finally {
+    writing = false;
+    if (pendingWrite) { pendingWrite = false; pushSnapshot(false); }
+  }
+}
+
+function scheduleSync() {
+  if (RO || !db || !published || !autoSync) return;
+  clearTimeout(syncTimer);
+  syncTimer = setTimeout(() => pushSnapshot(false), 1200);
+}
+
+function applySnapshot(d) {
+  if (!d || typeof d !== 'object' || !d.usinas) { setRoStatus('dados publicados em formato inválido', true); return; }
+  bands = (d.bandas || []).map(b => ({...b}));
+  Object.keys(programa).forEach(k => delete programa[k]);
+  Object.assign(programa, d.programa || {});
+  for (const u of USINAS) rows[u.key] = (d.usinas[u.key] || []).map(r => ({...r}));
+  esteril = (d.esteril || []).map(r => ({...r, uid: ++seq}));
+  if (d.dataD1 && DATA_RE.test(d.dataD1)) dataD1 = d.dataD1;
+  sourceLabel = d.origem || '';
+  const first = USINAS.find(u => rows[u.key].length);
+  if (first && !rows[cur].length) cur = first.key;
+  document.getElementById('source-line').textContent = 'Visualização para convidados · ' + sourceLabel;
+  renderAll();
+  const quando = d.publicadoEm ? new Date(d.publicadoEm).toLocaleString('pt-BR') : '';
+  setRoStatus('atualizada automaticamente · publicada em ' + quando);
+}
+
+function startGuest() {
+  setRoStatus('carregando…');
+  renderAll();
+  if (!db) { setRoStatus('visualização indisponível nesta sessão (faça login para acessar)', true); return; }
+  const slow = setTimeout(() => setRoStatus('não foi possível carregar agora; aguardando…', true), 10000);
+  db.doc(DOC_PATH).onSnapshot(snap => {
+    clearTimeout(slow);
+    if (!snap.exists) { setRoStatus('ainda não há visualização publicada'); return; }
+    applySnapshot(snap.data());
+  }, err => {
+    clearTimeout(slow);
+    setRoStatus('atualização interrompida (' + (err && err.code ? err.code : 'erro') + '); recarregue a página', true);
+  });
+}
+
+async function boot() {
+  const hasClaude = typeof window.claude !== 'undefined' && !!window.claude && typeof window.claude.use === 'function';
+  if (hasClaude) {
+    try { user = await window.claude.use('user'); } catch (e) { user = null; }
+    try { db = await window.claude.use('db'); } catch (e) { db = null; }
+  }
+  const canEdit = user ? !!(await user.canEdit()) : false;
+  RO = hasClaude && (!canEdit || location.hash === '#convidado');
+  document.getElementById('boot').remove();
+  document.body.classList.toggle('ro', RO);
+  document.getElementById('ro-banner').hidden = !RO;
+  if (RO) { startGuest(); return; }
+  try {
+    const sd = localStorage.getItem(DATA_KEY);
+    if (sd && DATA_RE.test(sd)) { dataD1 = sd; document.getElementById('data-d1').value = sd; }
+  } catch (e) { /* sem gravação */ }
+  const restaurado = restaurarUltimo();
+  document.getElementById('source-line').textContent = linhaFonte();
+  buildRows();
+  if (!restaurado) esteril = buildEsteril(DEFAULT.esteril || [], DEFAULT.progEst || null);
+  renderAll();
+  if (!db) {
+    document.getElementById('gen').disabled = true;
+    setShareStatus('Publicação para convidados indisponível nesta sessão.');
+  } else {
+    setShareStatus('Nenhuma visualização publicada ainda. Clique em "Gerar" para publicar o estado atual.');
+  }
+}
+
+// ---------- relatório executivo a partir da aba Observações ----------
+const REGIOES = [
+  {id: 'N5', nome: 'N5 (N5E, N5S e N5W)'},
+  {id: 'N4E', nome: 'N4E (N4EA)'},
+  {id: 'N4W', nome: 'N4W (N4WN, N4WS e N4WSA)'},
+  {id: 'M1', nome: 'M1'},
+  {id: 'SEM', nome: 'Sem mina identificada'},
+  {id: 'TRANS', nome: 'Transversal: frota, manutenção e dados'}
+];
+const MINA_REG = {N5S: 'N5', N5W: 'N5', N5E: 'N5', N4E: 'N4E', N4EA: 'N4E', N4WN: 'N4W', N4WS: 'N4W', N4WSA: 'N4W', M1: 'M1'};
+const mineOf = origem => {
+  const o = String(origem || '').toUpperCase();
+  if (o.includes('N4WSA')) return 'N4WSA';
+  if (o.includes('N4WN')) return 'N4WN';
+  if (o.includes('N4EA')) return 'N4EA';
+  if (o.includes('N5S')) return 'N5S';
+  if (o.includes('N5E')) return 'N5E';
+  if (o.startsWith('M1')) return 'M1';
+  return null;
+};
+const regiaoOfMina = m => (m && MINA_REG[m]) ? MINA_REG[m] : 'SEM';
+const isFront = v => typeof v === 'string' && /^[A-Za-z0-9]+(-[A-Za-z0-9]+)+$/.test(v.trim());
+const isDest = v => typeof v === 'string' && /^(BRIT|BSM)/.test(v.trim());
+const fmtN = v => Math.round(v).toLocaleString('pt-BR');
+const pctTxt = s => Math.round(s * 100) + '%';
+const curto = (s, n = 170) => s.length > n ? s.slice(0, n - 1).trimEnd() + '…' : s;
+const full = x => x.ini === '00:00' && x.fim === '23:59';
+const libera = desc => {
+  const m = desc.match(/PREVISÃO DE LIBERAÇÃO[:\s]*([^\n]*)/i);
+  return m && m[1].trim() ? 'Liberação: ' + m[1].trim() + '.' : 'Sem previsão de liberação na aba.';
+};
+
+function parseObs(obs) {
+  const H = obs.length, W = Math.max(0, ...obs.map(r => r.length));
+  const get = (r, c) => (obs[r] && obs[r][c] !== undefined) ? obs[r][c] : '';
+  const str = (r, c) => { const v = get(r, c); return typeof v === 'string' ? v.trim() : ''; };
+  const num2 = v => typeof v === 'number' ? v : (typeof v === 'string' && v.trim() !== '' && isFinite(Number(v)) ? Number(v) : NaN);
+  const blocos = [], manut = [], listas = {contato: [], blend: [], risco3: [], risco01: []};
+  const caminhoes = [];
+  let locomocaoVazia = false;
+  const pares = (r0, c0, out) => {
+    for (let i = r0 + 1; i <= r0 + 9; i++) for (let j = c0; j <= c0 + 7; j++) {
+      const f = str(i, j), d = str(i, j + 1);
+      if (isFront(f) && isDest(d)) out.push({front: f, dest: d});
+    }
+  };
+  const lista = (r0, c, out) => {
+    for (let i = r0; i <= r0 + 8; i++) { const f = str(i, c); if (isFront(f)) out.push(f); }
+  };
+  for (let r = 0; r < H; r++) for (let c = 0; c < W; c++) {
+    const v = str(r, c);
+    if (!v) continue;
+    if (v.includes('📋') && v.includes('OBSERVAÇÕES')) {
+      const m = v.match(/OBSERVAÇÕES\s+(\S+?)\s*\((\d+)\s*itens?\)/);
+      if (m) {
+        const corpo = v.slice(v.indexOf(')') + 1);
+        const itens = corpo.replace(/^[^\d]*/, '').split(/\s*\b\d+\.\s+/).map(x => x.replace(/[;\s]+$/, '').trim()).filter(x => x.length > 2);
+        blocos.push({mina: m[1], declarado: Number(m[2]), itens, semInfo: /Sem observações/i.test(corpo)});
+      }
+      continue;
+    }
+    const mm = v.match(/^(\d{3,4}) \| (\d{2}:\d{2}) → (\d{2}:\d{2}) \| ([\s\S]*)$/);
+    if (mm) { manut.push({maq: String(Number(mm[1])), ini: mm[2], fim: mm[3], desc: mm[4].replace(/\s+/g, ' ').trim()}); continue; }
+    if (v.includes('Frentes com contato de Jaspilito')) pares(r, c, listas.contato);
+    else if (v.includes('Frentes de blend para sílica')) pares(r, c, listas.blend);
+    else if (v.startsWith('Frentes com risco 3')) lista(r, c + 1, listas.risco3);
+    else if (v.includes('Frentes com risco 0')) lista(r, c + 1, listas.risco01);
+    if (v.includes('LOCOMOÇÕES PREVISTAS')) {
+      locomocaoVazia = true;
+      for (let i = r + 1; i < Math.min(H, r + 10); i++) for (let j = 0; j < W; j++) if (!isNaN(num2(get(i, j)))) locomocaoVazia = false;
+    }
+  }
+  // quadro de caminhões: cabeçalho com dois "TOTAL" (disponíveis e programados)
+  let hdr = -1, cDisp = -1, cProg = -1;
+  for (let r = 0; r < H && hdr < 0; r++) {
+    const cols = []; for (let c = 0; c < W; c++) if (str(r, c) === 'TOTAL') cols.push(c);
+    if (cols.length >= 2) { hdr = r; cDisp = cols[0]; cProg = cols[1]; }
+  }
+  if (hdr >= 0) for (let r = hdr + 1; r < Math.min(H, hdr + 8); r++) {
+    const lab = str(r, 2), d = num2(get(r, cDisp)), p = num2(get(r, cProg));
+    if (lab && !isNaN(d) && !isNaN(p)) caminhoes.push({lab, disp: d, prog: p});
+  }
+  return {blocos, manut, listas, caminhoes, locomocaoVazia};
+}
+
+function analisarObs(obs, recs) {
+  const P = parseObs(obs);
+  const plano = recs.reduce((s, r) => s + num(r.producao), 0);
+  const achados = [];
+  const add = f => achados.push(f);
+  const minaRecs = m => recs.filter(r => mineOf(r.origem) === m);
+
+  // 1. frentes de contato (lista da aba ou SiO2 acima de 4) enviando material para BSM
+  const contato = new Set(P.listas.contato.map(x => x.front));
+  recs.forEach(r => { if (num(r.sio2) > 4) contato.add(r.origem); });
+  for (const front of contato) {
+    const rs = recs.filter(r => r.origem === front);
+    const bsm = rs.filter(r => String(r.destino).startsWith('BSM'));
+    const vol = bsm.reduce((s, r) => s + num(r.producao), 0);
+    if (vol > 0) {
+      const dests = [...new Set(bsm.map(r => r.destino))].join(', ');
+      add({sev: 'Crítico', reg: regiaoOfMina(mineOf(front)), mina: mineOf(front), peso: vol,
+           titulo: `${front} envia ${fmtN(vol)} t/dia para ${dests}. Frente de contato só pode alimentar BRIT, por risco de rasgo de correia.`});
+    }
+  }
+
+  // 2. usina que depende de um equipamento com manutenção
+  for (const u of USINAS) {
+    const rs = recs.filter(r => r.usina === u.key);
+    const t = rs.reduce((s, r) => s + num(r.producao), 0);
+    if (!t) continue;
+    const porEq = {};
+    rs.forEach(r => { porEq[r.equip] = (porEq[r.equip] || 0) + num(r.producao); });
+    const [eq, v] = Object.entries(porEq).sort((a, b) => b[1] - a[1])[0];
+    if (v / t < 0.9) continue;
+    const origem = rs.find(r => r.equip === eq).origem, mina = mineOf(origem);
+    const ms = P.manut.filter(x => x.maq === eq && !full(x));
+    if (ms.length) ms.forEach(x => add({sev: 'Crítico', reg: regiaoOfMina(mina), mina, peso: t,
+      titulo: `${u.titulo} depende ${pctTxt(v / t)} de um equipamento (${eq}), que tem manutenção das ${x.ini} às ${x.fim}: ${curto(x.desc)}`}));
+    else add({sev: 'Alto', reg: regiaoOfMina(mina), mina, peso: t,
+      titulo: `${u.titulo} depende ${pctTxt(v / t)} de um equipamento (${eq}). Sem manutenção prevista na aba, mas sem fonte alternativa.`});
+  }
+
+  // 3. equipamentos de alta produção com manutenção
+  const porEquip = {}, origemDe = {};
+  recs.forEach(r => { porEquip[r.equip] = (porEquip[r.equip] || 0) + num(r.producao); origemDe[r.equip] = origemDe[r.equip] || r.origem; });
+  for (const [eq, v] of Object.entries(porEquip)) {
+    if (plano && v / plano < 0.15) continue;
+    const mina = mineOf(origemDe[eq]);
+    P.manut.filter(x => x.maq === eq && !full(x)).forEach(x => add({sev: 'Alto', reg: regiaoOfMina(mina), mina, peso: v,
+      titulo: `${eq} responde por ${pctTxt(v / plano)} do plano e tem manutenção das ${x.ini} às ${x.fim}: ${curto(x.desc)}`}));
+  }
+
+  // 4. equipamentos parados o dia inteiro e fora do plano
+  P.manut.filter(full).forEach(x => {
+    if (recs.some(r => r.equip === x.maq)) return;
+    add({sev: 'Atenção', reg: 'SEM', mina: null, peso: 0,
+      titulo: `${x.maq} parado o dia inteiro, sem produção no plano D+1. ${libera(x.desc)}`});
+  });
+
+  // 5. risco 3 citado na aba e diferente do registro
+  [...new Set(P.listas.risco3)].forEach(front => {
+    const rs = recs.filter(r => r.origem === front);
+    const riscos = [...new Set(rs.map(r => num(r.risco)))];
+    if (rs.length && riscos.some(x => x !== 3))
+      add({sev: 'Alto', reg: regiaoOfMina(mineOf(front)), mina: mineOf(front), peso: 0,
+           titulo: `${front} aparece como risco 3 na aba Observações, mas o registro mostra risco ${riscos.join(' e ')}. Confirmar.`});
+  });
+
+  // 6. frente classificada como contato e como blend para sílica
+  const blendRisco = new Set(P.listas.risco01);
+  [...contato].filter(f => blendRisco.has(f)).forEach(f => {
+    const rs = recs.filter(r => r.origem === f);
+    const sio = rs.length ? Math.max(...rs.map(r => num(r.sio2))) : null;
+    add({sev: 'Alto', reg: regiaoOfMina(mineOf(f)), mina: mineOf(f), peso: 0,
+      titulo: `${f} aparece como contato de jaspilito e como blend de risco 0 a 1 (Frentes de blend p/ Manuseio). SiO2 no registro: ${sio === null ? 'sem registro' : fmt(sio, 1) + '%'}. Atualizar a lista.`});
+  });
+  P.listas.blend.map(x => x.front).filter(f => !contato.has(f)).forEach(f => {
+    const rs = recs.filter(r => r.origem === f);
+    const sio = rs.length ? Math.max(...rs.map(r => num(r.sio2))) : null;
+    if (sio !== null && sio > 2.5) add({sev: 'Alto', reg: regiaoOfMina(mineOf(f)), mina: mineOf(f), peso: 0,
+      titulo: `${f} está na lista de blend para sílica (abaixo de 2,5 Si), mas o registro mostra SiO2 de ${fmt(sio, 1)}%.`});
+  });
+
+  // 7. máquina citada em mais de uma mina
+  const conhecidos = new Set([...P.manut.map(x => x.maq), ...recs.map(r => String(Number(r.equip)))]);
+  P.blocos.forEach(b => (b.itens.join(' ').match(/(?:TG|ESC|Escavadeira)\s*[–-]?\s*(\d{3,4})/gi) || [])
+    .forEach(m => conhecidos.add(String(Number(m.match(/(\d{3,4})$/)[1])))));
+  const aparece = {};
+  P.blocos.forEach(b => {
+    const ids = new Set((b.itens.join(' ').match(/\b\d{3,4}\b/g) || []).map(x => String(Number(x))));
+    ids.forEach(id => { if (conhecidos.has(id)) (aparece[id] = aparece[id] || []).push(b.mina); });
+  });
+  Object.entries(aparece).filter(([, ms]) => ms.length >= 2).forEach(([id, ms]) =>
+    add({sev: 'Atenção', reg: 'TRANS', mina: null, peso: 0,
+      titulo: `Máquina ${id} aparece em ${ms.length} minas (${ms.join(' e ')}) com instruções diferentes. Definir a mina responsável.`}));
+
+  // 8. minas com observações e sem produção no plano, ou com contagem divergente
+  P.blocos.forEach(b => {
+    const reg = regiaoOfMina(b.mina);
+    if (b.semInfo) { add({sev: 'Atenção', reg, mina: b.mina, peso: 0, titulo: `${b.mina}: a aba registra apenas "sem observações". Confirmar com o planejamento.`}); return; }
+    if (!minaRecs(b.mina).length) add({sev: 'Atenção', reg, mina: b.mina, peso: 0,
+      titulo: `${b.mina} tem ${b.itens.length} observações, mas nenhum registro de produção no plano D+1.`});
+    if (b.declarado !== b.itens.length) add({sev: 'Atenção', reg, mina: b.mina, peso: 0,
+      titulo: `${b.mina}: a aba declara ${b.declarado} itens e ${b.itens.length} foram lidos. Conferir o texto.`});
+  });
+
+  // 9. quadro de caminhões
+  const car = P.caminhoes.find(x => x.lab.toUpperCase().startsWith('CARAJ'));
+  const regs = P.caminhoes.filter(x => x !== car);
+  if (car) {
+    const sd = regs.reduce((s, x) => s + x.disp, 0), sp = regs.reduce((s, x) => s + x.prog, 0);
+    if (sd !== car.disp || Math.abs(sp - car.prog) > 0.5)
+      add({sev: 'Atenção', reg: 'TRANS', mina: null, peso: 0,
+        titulo: `Totais de caminhões não fecham: as regiões somam ${fmtN(sd)} disponíveis e ${fmt(sp, 1)} programados. A linha de Carajás mostra ${fmtN(car.disp)} e ${Number.isInteger(car.prog) ? fmtN(car.prog) : fmt(car.prog, 1)}.`});
+    if (car.disp - car.prog <= 0)
+      add({sev: 'Alto', reg: 'TRANS', mina: null, peso: 0,
+        titulo: `Frota de Carajás 100% alocada (${fmtN(car.prog)} de ${fmtN(car.disp)} caminhões), sem reserva para remanejo.`});
+    const frac = regs.filter(x => !Number.isInteger(x.prog));
+    if (frac.length) add({sev: 'Atenção', reg: 'TRANS', mina: null, peso: 0,
+      titulo: `Programados fracionados (${frac.map(x => x.lab + ' ' + fmt(x.prog, 1)).join(', ')}), o que indica rateio e não contagem inteira.`});
+  }
+
+  // 10. tabela de locomoções vazia
+  if (P.locomocaoVazia) add({sev: 'Atenção', reg: 'TRANS', mina: null, peso: 0,
+    titulo: 'A tabela de locomoções previstas entre minas está sem dados, embora a aba cite o remanejo de caminhões.'});
+
+  const ordem = {'Crítico': 0, 'Alto': 1, 'Atenção': 2};
+  achados.sort((a, b) => ordem[a.sev] - ordem[b.sev] || b.peso - a.peso);
+  const itens = P.blocos.reduce((s, b) => s + b.itens.length, 0);
+  return {achados, P, plano, resumo: {blocos: P.blocos.length, itens, manut: P.manut.length,
+    frentes: P.listas.contato.length + P.listas.blend.length + P.listas.risco3.length + P.listas.risco01.length, registros: recs.length}};
+}
+
+function recsDaTela() {
+  return USINAS.flatMap(u => rows[u.key].map(r => ({equip: String(r.equip), origem: r.origem, destino: r.destino,
+    producao: num(r.producao), risco: num(r.risco), sio2: num(r.sio2), usina: u.key})));
+}
+
+function obsOrganizadoHTML(obs) {
+  const SPLIT = 8; // colunas à direita da coluna H pertencem ao bloco lateral direito
+  const cel = (v, longo) => `<div class="obs-c${/:$/.test(v) && v.length < 80 ? ' t' : ''}">${esc(v)}</div>`;
+  const grupo = cels => `<div class="obs-g" style="--n:${cels.length}">${cels.map(c => cel(c.v)).join('')}</div>`;
+  const linhas = [];
+  (obs || []).forEach(r => {
+    const cels = [];
+    (r || []).forEach((v, i) => {
+      const t = String(v ?? '').replace(/\u00a0/g, ' ').trim();
+      if (t !== '') cels.push({i, v: /^-?\d+[.,]\d+$/.test(t) ? String(Math.round(parseFloat(t.replace(',', '.')))) : t});
+    });
+    if (cels.length) linhas.push(cels);
+  });
+  if (!linhas.length) return '';
+  const html = linhas.map(cels => {
+    const esq = cels.filter(c => c.i < SPLIT), dir = cels.filter(c => c.i >= SPLIT);
+    if (esq.length && dir.length) return `<div class="obs-row two">${grupo(esq)}${grupo(dir)}</div>`;
+    const g = esq.length ? esq : dir;
+    const largo = g.length === 1 && (g[0].v.length > 110 || g[0].v.includes('\n')) && !dir.length;
+    const cls = largo || g.length > 4 ? 'one' : dir.length ? 'one right' : 'one left';
+    return `<div class="obs-row ${cls}">${grupo(g)}</div>`;
+  }).join('');
+  return `<div class="obs-org"><h3>Aba Observações — conteúdo organizado (sem mesclas e sem linhas vazias)</h3>` +
+    `<p class="meta">${linhas.length} linhas com conteúdo, na mesma ordem e posição lateral (esquerda/direita) da aba original.</p>${html}</div>`;
+}
+
+function relatorioHTML(res) {
+  const {achados, P, plano, resumo} = res;
+  const cont = s => achados.filter(a => a.sev === s).length;
+  const dataTxt = new Date().toLocaleString('pt-BR');
+  const minasDaRegiao = id => P.blocos.filter(b => regiaoOfMina(b.mina) === id)
+    .map(b => `${b.mina} (${b.itens.length} ${b.itens.length === 1 ? 'item' : 'itens'})`).join(', ');
+  const sevCls = s => s === 'Crítico' ? 'c' : s === 'Alto' ? 'a' : '';
+  let corpo = `<h2>Relatório executivo — pontos de atenção</h2>
+    <p class="meta">Plano D+1 de ${esc(dataD1)} · ${fmtN(plano)} t/dia · fonte: aba Observações e aba Qualidade · verificado em ${esc(dataTxt)}</p>
+    <div class="chips"><span class="chip">${cont('Crítico')} críticos</span><span class="chip">${cont('Alto')} altos</span><span class="chip">${cont('Atenção')} de atenção</span><span class="chip">${resumo.blocos} minas com observações</span><span class="chip">${resumo.itens} itens lidos</span><span class="chip">${resumo.manut} linhas de manutenção</span></div>`;
+  for (const reg of REGIOES) {
+    const lista = achados.filter(a => a.reg === reg.id);
+    const minas = minasDaRegiao(reg.id);
+    if (!lista.length && !minas) continue;
+    corpo += `<h3>${esc(reg.nome)}</h3>`;
+    if (minas) corpo += `<p class="mines">Observações: ${esc(minas)}</p>`;
+    corpo += lista.length
+      ? `<ul>${lista.map(a => `<li><span class="sev ${sevCls(a.sev)}">${esc(a.sev)}</span>${esc(a.titulo)}</li>`).join('')}</ul>`
+      : `<p class="mines">Sem pontos de atenção automáticos nesta região.</p>`;
+  }
+  corpo += obsOrganizadoHTML(obsRows);
+  return corpo;
+}
+
+function gerarRelatorio() {
+  const body = document.getElementById('rel-body');
+  const st = document.getElementById('rel-status');
+  document.getElementById('rel').hidden = false;
+  if (!obsRows || !obsRows.length) {
+    body.innerHTML = '<p>Esta sessão não tem a aba Observações. Importe o arquivo Excel que contém a aba Observações.</p>';
+    st.textContent = '';
+    return;
+  }
+  const res = analisarObs(obsRows, recsDaTela());
+  body.innerHTML = relatorioHTML(res);
+  st.textContent = `${res.achados.length} pontos verificados.`;
+  document.getElementById('rel').scrollIntoView({behavior: 'smooth', block: 'start'});
+}
+
+async function entregarArquivo(blob, filename) {
+  const dl = await getDownloads();
+  if (dl) {
+    try { await dl.save({filename, data: blob}); return 'salvo'; }
+    catch (e) { if (e && e.code === 'declined') return 'cancelado'; }
+  }
+  if (!(window.claude)) {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = filename;
+    document.body.appendChild(a); a.click(); a.remove();
+    return 'salvo';
+  }
+  return 'plano_b';
+}
+
+async function salvarRelatorio() {
+  const st = document.getElementById('rel-status');
+  const html = document.getElementById('rel-body').innerHTML;
+  if (!html.trim()) { st.textContent = 'Gere o relatório antes de salvar.'; return; }
+  const doc = `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Relatório executivo — pontos de atenção</title>` +
+    `<style>body{font-family:'Vale Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;color:#272833;max-width:1200px;margin:24px auto;padding:0 16px;line-height:1.4}` +
+    `h2{font-size:20px}h3{font-size:16px;border-bottom:2px solid #007E7A;padding-bottom:3px;margin-top:18px}` +
+    `ul{padding-left:18px}li{margin:6px 0}.meta,.mines{font-size:13px;color:#333}.chip{display:inline-block;border:1px solid #E6E7E8;border-radius:4px;padding:3px 8px;margin:2px;font-size:13px}` +
+    `.sev{display:inline-block;font-size:12px;font-weight:700;padding:1px 6px;border-radius:3px;margin-right:6px;border:1px solid #E6E7E8}` +
+    `.obs-row{margin:0 0 6px}.obs-row.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.obs-row.one.left{width:calc(50% - 5px)}.obs-row.one.right{width:calc(50% - 5px);margin-left:auto}.obs-g{display:grid;gap:6px;grid-template-columns:repeat(var(--n,1),minmax(0,1fr))}.obs-c{border:1px solid #E6E7E8;border-radius:4px;padding:5px 8px;white-space:pre-wrap;word-break:break-word}.obs-c.t{font-weight:700;color:#007E7A;background:#E6F2F1}` +
+    `.sev.c{background:#FF0000;color:#fff;border-color:#FF0000}.sev.a{background:#E6F2F1;border-color:#E6F2F1}</style></head><body>${html}</body></html>`;
+  const blob = new Blob([doc], {type: 'text/html'});
+  const r = await entregarArquivo(blob, 'relatorio_pontos_de_atencao_D1.html');
+  st.textContent = r === 'salvo' ? 'Relatório salvo.' : r === 'cancelado' ? 'Salvamento cancelado.'
+    : 'Não foi possível salvar nesta visualização. O relatório continua na tela para impressão (Ctrl+P).';
+}
+
+// ---------- oferta de movimentação de estéril ----------
+function extractEsteril(rowsArr) {
+  const out = []; let mina = '';
+  for (const r of rowsArr) {
+    if (!r) continue;
+    const m = String(r[0] ?? '').trim(); if (m) mina = m;
+    const mat = String(r[2] ?? '').trim();
+    if (r[1] !== '' && r[1] !== undefined && mat.startsWith('Estéril')) {
+      const prod = parseNum(r[8]);
+      if (!isNaN(prod)) out.push({mina, equip: String(r[1]).trim(), origem: String(r[3] ?? '').trim(), destino: String(r[4] ?? '').trim(), producao: prod, material: mat});
+    }
+  }
+  return out;
+}
+function extractProgEst(rowsArr) {
+  const map = {}; let mina = '';
+  for (const r of rowsArr) {
+    if (!r) continue;
+    const m = String(r[0] ?? '').trim(); if (m) mina = m;
+    const v = parseNum(r[2]);
+    if (String(r[1] ?? '').trim() === 'Estéril' && !isNaN(v) && mina && !mina.startsWith('Total')) map[mina] = v;
+  }
+  return map;
+}
+// total geral de estéril: aba Programado COI, colunas A:C, bloco "Total GERAL", linha "Estéril"
+function extractEstTotal(rowsArr) {
+  const norm = s => String(s ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim().toLowerCase();
+  let dentro = false;
+  for (const r of rowsArr) {
+    if (!r) continue;
+    if (norm(r[0]) === 'total geral') dentro = true;
+    else if (norm(r[0]).startsWith('total')) dentro = false;
+    if (dentro && norm(r[1]) === 'esteril') { const v = parseNum(r[2]); if (!isNaN(v)) return v; }
+  }
+  return null;
+}
+function esterilTotalD1() {
+  if (ultimoEsteril) return ultimoEsteril.total == null ? null : ultimoEsteril.total;
+  return DEFAULT.esterilTotal == null ? null : DEFAULT.esterilTotal;
+}
+function buildEsteril(raw, progMap) {
+  const P = parseObs(obsRows && obsRows.length ? obsRows : []);
+  const grupos = new Map();
+  raw.forEach(e => {
+    const k = [e.mina, e.equip, e.origem].join('|');
+    if (!grupos.has(k)) grupos.set(k, {mina: e.mina, equip: String(e.equip), origem: e.origem, dest: new Map()});
+    const g = grupos.get(k);
+    g.dest.set(e.destino, (g.dest.get(e.destino) || 0) + num(e.producao));
+  });
+  return [...grupos.values()].map(g => {
+    const prod = [...g.dest.values()].reduce((s, v) => s + v, 0);
+    const prog = progMap == null ? 'Sim' : (g.mina in progMap ? (progMap[g.mina] > 0 ? 'Sim' : 'Não') : 'Não');
+    const men = P.blocos.flatMap(b => b.itens).filter(it => new RegExp('\\b0?' + g.equip + '\\b').test(it));
+    const notas = [];
+    if (prog === 'Não' && men.some(it => /programad/i.test(it))) notas.push('Conflito: a aba Observações cita programação deste equipamento.');
+    if (men.some(it => /parad/i.test(it))) notas.push('Atenção: a aba Observações diz que o equipamento está parado.');
+    P.manut.filter(m => m.maq === g.equip).forEach(m => notas.push(`Manutenção das ${m.ini} às ${m.fim}.`));
+    const dest = [...g.dest.entries()].map(([n, p]) => `${n} (${fmtN(p)} t/dia)`).join('; ');
+    return {uid: ++seq, mina: g.mina, equip: g.equip, origem: g.origem, obs: ('Destinos: ' + dest + '. ' + notas.join(' ')).trim(), oferta: prod / 24, ofTxt: fmt(prod / 24, 0), prog};
+  });
+}
+function renderEstSum() {
+  const sim = esteril.filter(r => r.prog === 'Sim').reduce((s, r) => s + num(r.oferta), 0);
+  const nao = esteril.filter(r => r.prog !== 'Sim').reduce((s, r) => s + num(r.oferta), 0);
+  setBind('e-prod', esterilTotalD1() == null ? '—' : fmt(esterilTotalD1(), 0));
+  setBind('e-prog', esterilTotalD1() == null ? '—' : fmt(esterilTotalD1() / 24, 0));
+  setBind('e-oferta', fmt(sim, 0));
+  setBind('e-sim', fmt(sim, 0)); setBind('e-nao', fmt(nao, 0)); setBind('e-tot', fmt(sim + nao, 0));
+}
+function renderEst() {
+  document.getElementById('est-body').innerHTML = esteril.map(r => `<tr data-uid="${r.uid}" class="${r.prog === 'Sim' ? '' : 'nao'}">
+    <td><input class="ed w-s" data-ef="mina" value="${esc(r.mina)}"></td>
+    <td><input class="ed w-s" data-ef="equip" value="${esc(r.equip)}"></td>
+    <td><input class="ed w-m" data-ef="origem" value="${esc(r.origem)}"></td>
+    <td><input class="ed w-obs" data-ef="obs" value="${esc(r.obs)}" placeholder="Observação"></td>
+    <td><input class="ed ofa" type="text" inputmode="decimal" data-ef="oferta" placeholder="—" value="${esc(r.ofTxt ?? fmt(r.oferta, 0))}"></td>
+    <td><select class="ed prg ${r.prog === 'Sim' ? 'yes' : 'nao'}" data-ef="prog"><option value="Sim" ${r.prog === 'Sim' ? 'selected' : ''}>Sim</option><option value="Não" ${r.prog !== 'Sim' ? 'selected' : ''}>Não</option></select></td>
+    <td><button class="del" type="button" data-edel="${r.uid}" aria-label="Remover linha">×</button></td>
+  </tr>`).join('') || '<tr><td colspan="7" class="empty">Sem linhas de estéril nesta visualização</td></tr>';
+  renderEstSum();
+}
+
+// ---------- visualização somente leitura em HTML (enviada por e-mail, Teams ou WhatsApp) ----------
+const nomeVisual = () => `visualizacao_oferta_D1_${dataD1.replace(/\//g, '-')}.html`;
+const LINK_VISUAL = 'https://claude.ai/artifact/NyRSzMHAFA4kstr67qxjzc';
+const msgVisual = () => `Visualização da oferta de ROM e estéril, plano D+1 de ${dataD1} (somente leitura). Abra direto no navegador do celular: ${LINK_VISUAL}`;
+const CANAIS = {
+  email: {nome: 'e-mail', url: m => `mailto:?subject=${encodeURIComponent('Oferta de ROM e Estéril · D+1 ' + dataD1)}&body=${encodeURIComponent(m)}`},
+  teams: {nome: 'Teams', url: m => `https://teams.microsoft.com/share?msgText=${encodeURIComponent(m)}&preview=true`},
+  whatsapp: {nome: 'WhatsApp', url: m => `https://wa.me/?text=${encodeURIComponent(m)}`}
+};
+
+// ---------- rótulos das colunas (usados no layout em cartões do celular) ----------
+function labelTables(root) {
+  (root || document).querySelectorAll('table').forEach(t => {
+    if (t.closest('.sl')) return;
+    const hr = t.querySelectorAll('thead tr'); if (!hr.length) return;
+    const labels = [];
+    [...hr[hr.length - 1].children].forEach(th => {
+      const n = parseInt(th.getAttribute('colspan') || '1', 10);
+      for (let i = 0; i < n; i++) labels.push((th.textContent || '').trim());
+    });
+    t.querySelectorAll('tbody tr').forEach(tr => {
+      let c = 0;
+      [...tr.children].forEach(td => {
+        const n = parseInt(td.getAttribute('colspan') || '1', 10);
+        if (n === 1 && labels[c]) td.setAttribute('data-label', labels[c]);
+        c += n;
+      });
+    });
+  });
+}
+(function () {
+  let q = 0;
+  const run = () => { q = 0; labelTables(document); };
+  new MutationObserver(() => { if (!q) q = requestAnimationFrame(run); })
+    .observe(document.documentElement, {childList: true, subtree: true});
+  document.addEventListener('DOMContentLoaded', run);
+})();
+
+function visualizacaoHTML() {
+  const dataTxt = new Date().toLocaleString('pt-BR');
+  const css = [...document.querySelectorAll('style')].map(s => s.textContent).join('\n');
+  const usinasHTML = USINAS.map(u => {
+    const list = rows[u.key];
+    return `<div class="panel"><div class="band">Oferta de ROM ${esc(u.titulo)}</div>
+      <div class="wrap"><table class="grid">${gridHTML(list)}</table></div>
+      <div class="wrap"><table class="sum">${sumHTML(stats(list))}</table></div>
+      <div class="wrap"><table class="dest">${destHTML(destinos(list))}</table></div></div>`;
+  }).join('');
+  const estRows = esteril.map(r => `<tr class="${r.prog === 'Sim' ? '' : 'nao'}">
+      <td>${esc(r.mina)}</td><td>${esc(r.equip)}</td><td>${esc(r.origem)}</td><td>${esc(r.obs)}</td>
+      <td>${esc(r.ofTxt ?? fmt(r.oferta, 0))}</td><td><select class="ed prg ${r.prog === 'Sim' ? 'yes' : 'nao'}"><option ${r.prog === 'Sim' ? 'selected' : ''}>Sim</option><option ${r.prog !== 'Sim' ? 'selected' : ''}>Não</option></select></td></tr>`).join('');
+  const sim = esteril.filter(r => r.prog === 'Sim').reduce((s, r) => s + num(r.oferta), 0);
+  const nao = esteril.filter(r => r.prog !== 'Sim').reduce((s, r) => s + num(r.oferta), 0);
+  const corpo = `
+    <div class="top"><h1>REO-Reunião de Estratégia-Operacional-COI</h1>
+      <p>Visualização somente leitura · gerada em ${esc(dataTxt)} · plano D+1 ${esc(dataD1)} · ${esc(sourceLabel)}</p></div>
+    ${usinasHTML}
+    <div class="panel"><div class="band est-band">Movimentação de Estéril</div>
+      <div class="cards" style="margin-top:8px">
+        <div class="card o"><span>Oferta - (t/h)</span><strong>${fmt(sim, 0)}</strong></div>
+        <div class="card r"><span>Não programado (t/h)</span><strong>${fmt(nao, 0)}</strong></div>
+        <div class="card"><span>Oferta Total (t/h)</span><strong>${fmt(sim + nao, 0)}</strong></div>
+      </div>
+      <div class="wrap"><table class="grid"><thead><tr><th>Mina</th><th>Equipamento</th><th>Origem</th><th>Observação</th><th>Oferta (t/h)</th><th>Programado</th></tr></thead><tbody>${estRows}</tbody></table></div>
+    </div>
+    <div class="panel"><div class="band">Oferta total de ROM para as US’s 01, 02 e 03</div>
+      <div class="wrap"><table class="sum">${document.getElementById('cons').innerHTML}</table></div></div>
+    <div class="panel"><div class="band">Destinos — todas as usinas</div>
+      <div class="wrap"><table class="dest">${destHTML(destinos(allRows()))}</table></div></div>`;
+  const doc = `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1"><title>REO-Reunião de Estratégia-Operacional-COI · D+1 ${esc(dataD1)}</title>
+    <style>${css}</style></head><body class="ro"><div class="page">${corpo}</div></body></html>`;
+  // versão só de leitura: sem botões, sem campos editáveis, sem scripts
+  const dom = new DOMParser().parseFromString(doc, 'text/html');
+  dom.querySelectorAll('script, button, .editonly, #pres, #imgm').forEach(el => el.remove());
+  labelTables(dom);
+  dom.querySelectorAll('input, select').forEach(el => {
+    const span = dom.createElement('span');
+    span.className = 'ro-val ' + el.className.replace(/\bed\b/g, '').trim();
+    span.textContent = el.tagName === 'SELECT' ? (el.value || '') : (el.value || '');
+    el.replaceWith(span);
+  });
+  return '<!doctype html>' + dom.documentElement.outerHTML;
+}
+
+async function baixarHTML() {
+  const st = document.getElementById('share-link');
+  const blob = new Blob([visualizacaoHTML()], {type: 'text/html'});
+  const r = await entregarArquivo(blob, nomeVisual());
+  if (r === 'plano_b') {
+    const u = URL.createObjectURL(blob);
+    st.innerHTML = `<a href="${esc(u)}" download="${esc(nomeVisual())}" target="_blank" rel="noopener">Baixar ${esc(nomeVisual())}</a>`;
+  }
+}
+
+async function enviarConvite(canal) {
+  const c = CANAIS[canal];
+  const url = c.url(msgVisual());
+  try {
+    const a = document.createElement('a');
+    a.href = url; a.target = '_blank'; a.rel = 'noopener';
+    document.body.appendChild(a); a.click(); a.remove();
+  } catch (e) { /* sem ação: o botão Baixar Arquivo continua disponível */ }
+}
+
+// ---------- eventos ----------
+document.getElementById('gen').addEventListener('click', () => { published = true; pushSnapshot(true); });
+document.getElementById('send-whatsapp').addEventListener('click', () => enviarConvite('whatsapp'));
+document.getElementById('share-download').addEventListener('click', baixarHTML);
+document.getElementById('auto').addEventListener('change', e => { autoSync = e.target.checked; if (autoSync) scheduleSync(); });
+document.getElementById('tabs').addEventListener('click', e => {
+  const b = e.target.closest('button[data-usina]'); if (!b) return;
+  cur = b.dataset.usina; renderAll();
+});
+
+document.getElementById('clear-obs').addEventListener('click', () => {
+  rows[cur].forEach(r => { r.obs = ''; });
+  renderAll();
+});
+document.getElementById('add').addEventListener('click', () => {
+  rows[cur].push({uid: ++seq, equip: '', origem: '', producao: 0, prog: 'Sim', obs: '', hf: 0, mh: 0, destino: '', risco: 1, peso: 1,
+                  fe: 0, sio2: 0, p: 0, al2o3: 0, mn: 0, g1a: 0, ppc: 0});
+  renderAll();
+});
+
+document.getElementById('grid').addEventListener('input', e => {
+  const el = e.target, tr = el.closest('tr[data-uid]'); if (!tr || !el.dataset.f) return;
+  const r = findRow(+tr.dataset.uid); if (!r) return;
+  const f = el.dataset.f;
+  r[f] = el.type === 'number' ? parse(el.value) : el.value;
+  if (f === 'producao') {
+    r.hf = r.producao / 24;
+    const hfEl = tr.querySelector('[data-f="hf"]'); if (hfEl) { hfEl.value = inVal(r.hf, 0); fitInput(hfEl); }
+  }
+  if (el.type === 'number' || el.tagName === 'INPUT') fitInput(el);
+  setBind('total-' + r.uid, fmt(tot(r), 0));
+  const lab = taxaLabel(num(r.risco));
+  setBind('taxa-' + r.uid, lab);
+  document.querySelectorAll(`[data-bind="taxa-${r.uid}"]`).forEach(el => el.className = 'taxa ' + taxaCls(lab));
+  renderSide();
+});
+
+document.getElementById('grid').addEventListener('change', e => {
+  const el = e.target;
+  if (!el.dataset.f) return;
+  // só Sim/Não e Risco mudam a classificação da linha; outros campos não exigem redesenhar
+  // (redesenhar aqui apagaria o campo que o usuário acabou de clicar)
+  if (el.dataset.f === 'prog') {
+    const r = findRow(+el.closest('tr').dataset.uid);
+    if (r) r.prog = el.value;
+    renderAll();
+  } else if (el.dataset.f === 'risco') {
+    renderAll();
+  }
+});
+
+document.getElementById('grid').addEventListener('click', e => {
+  const b = e.target.closest('button[data-del]'); if (!b) return;
+  const uid = +b.dataset.del;
+  rows[cur] = rows[cur].filter(r => r.uid !== uid);
+  renderAll();
+});
+
+document.getElementById('cards').addEventListener('input', e => {
+  if (e.target.id !== 'prog-input') return;
+  programa[cur] = parse(e.target.value);
+  renderSide();
+});
+
+document.getElementById('bands').addEventListener('change', e => {
+  const el = e.target; const i = +el.dataset.band; const f = el.dataset.bf;
+  if (isNaN(i) || !f) return;
+  bands[i][f] = f === 'label' ? el.value : parse(el.value);
+  bands.sort((a, b) => a.inf - b.inf);
+  renderAll();
+});
+
+document.getElementById('file').addEventListener('change', e => {
+  const f = e.target.files[0]; if (f) loadFile(f); e.target.value = '';
+});
+function voltarDadosOriginais() {
+  try { localStorage.removeItem(ULTIMO_KEY); } catch (e) { /* sem gravação */ }
+  ultimoEsteril = null;
+  records = DEFAULT.records.map(r => ({...r}));
+  bands = DEFAULT.bands.map(b => ({...b}));
+  obsRows = DEFAULT.obs || [];
+  esteril = buildEsteril(DEFAULT.esteril || [], DEFAULT.progEst || null);
+  sourceLabel = 'Dados originais (aba Qualidade)';
+  buildRows();
+  cur = 'U1';
+  fonteSalva = false;
+  try { localStorage.removeItem(DATA_KEY); } catch (e) { /* sem gravação */ }
+  dataD1 = DATA_D1_PADRAO;
+  document.getElementById('data-d1').value = dataD1;
+  document.getElementById('source-line').textContent = linhaFonte();
+  setStatus('Arquivo removido. Dados originais carregados.', 'ok');
+  renderAll();
+}
+document.getElementById('reset').addEventListener('click', voltarDadosOriginais);
+document.getElementById('limpar-arquivo').addEventListener('click', voltarDadosOriginais);
+
+const drop = document.getElementById('drop');
+['dragenter', 'dragover'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add('over'); }));
+['dragleave', 'drop'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.remove('over'); }));
+drop.addEventListener('drop', e => { const f = e.dataTransfer.files[0]; if (f) loadFile(f); });
+
+document.getElementById('data-d1').addEventListener('change', e => {
+  const v = e.target.value.trim();
+  if (DATA_RE.test(v)) { aplicarDataD1(v); if (!document.getElementById('pres').hidden) renderPres(); scheduleSync(); }
+  else e.target.value = dataD1;
+});
+document.getElementById('present').addEventListener('click', () => openPres());
+document.getElementById('present-est').addEventListener('click', () => openPres('EST'));
+document.getElementById('present-geral').addEventListener('click', () => openPres('GERAL'));
+document.getElementById('est-add').addEventListener('click', () => {
+  esteril.push({uid: ++seq, mina: '', equip: '', origem: '', obs: '', oferta: 0, ofTxt: '', prog: 'Sim'});
+  renderEst(); scheduleSync();
+});
+document.getElementById('est-clear').addEventListener('click', () => {
+  esteril.forEach(r => { r.obs = ''; });
+  renderEst(); scheduleSync();
+});
+document.getElementById('est-body').addEventListener('input', e => {
+  const el = e.target, tr = el.closest('tr[data-uid]'); if (!tr || !el.dataset.ef) return;
+  const r = esteril.find(x => x.uid === +tr.dataset.uid); if (!r) return;
+  if (el.dataset.ef === 'oferta') {
+    r.ofTxt = el.value;
+    const n = parseOferta(el.value);
+    r.oferta = isNaN(n) ? 0 : n;
+    renderEstSum();
+  } else r[el.dataset.ef] = el.value;
+  scheduleSync();
+});
+document.getElementById('est-body').addEventListener('change', e => {
+  const el = e.target, tr = el.closest('tr[data-uid]'); if (!tr || !el.dataset.ef) return;
+  const r = esteril.find(x => x.uid === +tr.dataset.uid); if (!r) return;
+  if (el.dataset.ef === 'oferta') {
+    r.ofTxt = el.value;
+    const n = parseOferta(el.value);
+    r.oferta = isNaN(n) ? 0 : n;
+    renderEstSum();
+  } else r[el.dataset.ef] = el.value;
+  if (el.dataset.ef === 'prog') renderEst();
+  scheduleSync();
+});
+document.getElementById('est-body').addEventListener('click', e => {
+  const b = e.target.closest('button[data-edel]'); if (!b) return;
+  esteril = esteril.filter(r => r.uid !== +b.dataset.edel);
+  renderEst(); scheduleSync();
+});
+document.getElementById('rel-btn').addEventListener('click', gerarRelatorio);
+document.getElementById('rel-close').addEventListener('click', () => {
+  document.getElementById('rel').hidden = true;
+  window.scrollTo({top: 0, behavior: 'smooth'});
+});
+document.getElementById('rel-save').addEventListener('click', salvarRelatorio);
+document.getElementById('pres-close').addEventListener('click', closePres);
+document.getElementById('pres-save').addEventListener('click', savePng);
+document.getElementById('pres-ver').addEventListener('click', verImagem);
+document.getElementById('imgm-img').addEventListener('click', e => e.currentTarget.classList.toggle('zoom'));
+document.getElementById('pres-tabs').addEventListener('click', e => {
+  const b = e.target.closest('button[data-pu]'); if (!b) return;
+  setPresUsina(b.dataset.pu);
+});
+document.getElementById('imgm-close').addEventListener('click', () => { document.getElementById('imgm').hidden = true; });
+window.addEventListener('resize', () => { if (!document.getElementById('pres').hidden) fitPres(); });
+document.addEventListener('keydown', e => {
+  if (document.getElementById('pres').hidden) return;
+  if (e.key === 'Escape') closePres();
+  const order = [...USINAS.map(u => u.key), 'EST', 'GERAL'];
+  if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+    const i = order.indexOf(presView);
+    const n = (i + (e.key === 'ArrowRight' ? 1 : -1) + order.length) % order.length;
+    setPresUsina(order[n]);
+  }
+});
+
+// ---------- baixar o REO como aplicativo (funciona em qualquer computador, sem conta e sem internet) ----------
+function baixarArquivo(nome, tipo, dados) {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([dados], {type: tipo}));
+  a.download = nome;
+  document.body.appendChild(a); a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+}
+function fonteOffline() {
+  return FONTE_HTML.replace(/<script\b[^>]*\bsrc=[^>]*>\s*<\/script>/gi, '');
+}
+function bytesB64(bytes) {
+  let s = '';
+  for (let i = 0; i < bytes.length; i += 0x8000) s += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+  return btoa(s);
+}
+function icoB64() {
+  const l = document.querySelector('link[rel="icon"]');
+  if (!l || !/^data:image\/png;base64,/.test(l.href)) return '';
+  const png = Uint8Array.from(atob(l.href.split(',')[1]), c => c.charCodeAt(0));
+  const h = new Uint8Array(22 + png.length), dv = new DataView(h.buffer);
+  dv.setUint16(2, 1, true); dv.setUint16(4, 1, true);
+  h[6] = 64; h[7] = 64; dv.setUint16(10, 1, true); dv.setUint16(12, 32, true);
+  dv.setUint32(14, png.length, true); dv.setUint32(18, 22, true);
+  h.set(png, 22);
+  return bytesB64(h);
+}
+function batInstalador() {
+  const html64 = bytesB64(new TextEncoder().encode(fonteOffline()));
+  const L = [
+    '@echo off',
+    'setlocal',
+    'rem REO - instala como aplicativo no Windows. Tudo fica neste arquivo; nao precisa de internet nem de conta.',
+    'set "DEST=%LOCALAPPDATA%\\REO-COI"',
+    'mkdir "%DEST%" 2>nul',
+    'powershell -NoProfile -ExecutionPolicy Bypass -Command "$t=[IO.File]::ReadAllText(\'%~f0\'); foreach($n in \'HTML\',\'ICO\'){ $m=[regex]::Match($t,\'(?s)::\'+$n+\'<<\\r?\\n(.*?)\\r?\\n::\'+$n+\'>>\'); $b=[Convert]::FromBase64String(($m.Groups[1].Value -replace \'\\s\',\'\')); [IO.File]::WriteAllBytes((Join-Path \'%DEST%\' (\'REO.\'+$n.ToLower())),$b) }"',
+    'if not exist "%DEST%\\REO.html" goto erro',
+    'set "NAV="',
+    'for %%P in ("%ProgramFiles(x86)%\\Microsoft\\Edge\\Application\\msedge.exe" "%ProgramFiles%\\Microsoft\\Edge\\Application\\msedge.exe" "%ProgramFiles%\\Google\\Chrome\\Application\\chrome.exe" "%ProgramFiles(x86)%\\Google\\Chrome\\Application\\chrome.exe" "%LOCALAPPDATA%\\Google\\Chrome\\Application\\chrome.exe") do if not defined NAV if exist %%P set "NAV=%%~P"',
+    'if not defined NAV goto semnav',
+    'powershell -NoProfile -ExecutionPolicy Bypass -Command "$u=([Uri]\'%DEST%\\REO.html\').AbsoluteUri; $s=New-Object -ComObject WScript.Shell; foreach($d in @([Environment]::GetFolderPath(\'Desktop\'),(Join-Path $env:APPDATA \'Microsoft\\Windows\\Start Menu\\Programs\'))){ $l=$s.CreateShortcut((Join-Path $d \'REO-COI.lnk\')); $l.TargetPath=$env:NAV; $l.Arguments=\'--app=\'+$u; $l.IconLocation=\'%DEST%\\REO.ico\'; $l.Description=\'REO - Reuniao de Estrategia-Operacional-COI\'; $l.Save() }"',
+    'echo.',
+    'echo Pronto. O atalho "REO-COI" foi criado na Area de Trabalho e no Menu Iniciar.',
+    'echo O REO abre em janela propria, funciona sem internet e sem conta.',
+    'pause',
+    'exit /b 0',
+    ':semnav',
+    'echo Nao encontrei o Edge nem o Chrome. O aplicativo foi salvo em %DEST%\\REO.html - abra esse arquivo em qualquer navegador.',
+    'pause',
+    'exit /b 1',
+    ':erro',
+    'echo Nao foi possivel gravar o aplicativo em %DEST%.',
+    'pause',
+    'exit /b 1',
+    '::HTML<<', html64, '::HTML>>',
+    '::ICO<<', icoB64(), '::ICO>>',
+    ''
+  ];
+  return L.join('\r\n');
+}
+document.getElementById('app-win').addEventListener('click', () => baixarArquivo('Instalar_REO_no_Windows.bat', 'application/octet-stream', batInstalador()));
+document.getElementById('app-html').addEventListener('click', () => baixarArquivo('REO-Reuniao-Estrategia-Operacional-COI.html', 'text/html;charset=utf-8', fonteOffline()));
+
+// ---------- Enter pula para a linha de baixo (na última volta à primeira) ----------
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Enter' || e.shiftKey || e.ctrlKey || e.altKey || e.metaKey || e.isComposing) return;
+  const el = e.target;
+  if (!(el instanceof HTMLInputElement) || !el.classList.contains('ed')) return;
+  const tbl = el.closest('#grid, #est-grid'); if (!tbl) return;
+  const td = el.closest('td'); if (!td) return;
+  const tr = td.parentElement, col = [...tr.children].indexOf(td), tid = tbl.id;
+  const lista = t => [...t.querySelectorAll('tbody tr')].filter(r => r.children[col] && r.children[col].querySelector('input.ed'));
+  const pos = lista(tbl).indexOf(tr);
+  e.preventDefault();
+  el.blur();   // grava o valor digitado (pode redesenhar a tabela)
+  setTimeout(() => {
+    const t2 = document.getElementById(tid); if (!t2) return;
+    const l2 = lista(t2); if (!l2.length) return;
+    const alvo = l2[(pos + 1) % l2.length].children[col].querySelector('input.ed');
+    alvo.focus(); if (alvo.select) alvo.select();
+  }, 0);
+});
+
+// ---------- bloco de anotações (guardado neste navegador) ----------
+const NOTAS_KEY = 'rom_bloco_anotacoes';
+const notasEl = document.getElementById('notas');
+const notasSt = document.getElementById('notas-status');
+try { notasEl.value = localStorage.getItem(NOTAS_KEY) || ''; } catch (e) { notasSt.textContent = 'Anotações sem gravação neste navegador.'; }
+let notasTimer = null;
+notasEl.addEventListener('input', () => {
+  notasSt.textContent = 'Gravando…';
+  clearTimeout(notasTimer);
+  notasTimer = setTimeout(() => {
+    try { localStorage.setItem(NOTAS_KEY, notasEl.value); notasSt.textContent = 'Anotações gravadas às ' + hora(Date.now()) + '.'; }
+    catch (e) { notasSt.textContent = 'Não foi possível gravar as anotações neste navegador.'; }
+  }, 600);
+});
+document.getElementById('notas-clear').addEventListener('click', () => {
+  notasEl.value = '';
+  try { localStorage.removeItem(NOTAS_KEY); } catch (e) { /* sem gravação */ }
+  notasSt.textContent = 'Anotações limpas.';
+});
+
+// ---------- anotações por usina e caixas de anotações nos slides ----------
+const notasKey = k => 'rom_notas_' + k;
+const NOTAS_EST_KEY = 'rom_bloco_anotacoes';
+function lerNotas(key) { try { return localStorage.getItem(key) || ''; } catch (e) { return ''; } }
+function gravarNotas(key, v) { try { localStorage.setItem(key, v); return true; } catch (e) { return false; } }
+function notasBox(titulo, texto, style = '') {
+  return `<div class="s-notas" style="${style}"><h3>${esc(titulo)}</h3><div class="s-nt">${texto ? esc(texto) : '<em>Sem anotações</em>'}</div></div>`;
+}
+const usinaNotas = document.getElementById('usina-notas');
+const usinaNotasSt = document.getElementById('usina-notas-status');
+function carregarNotasUsina() {
+  const u = USINAS.find(x => x.key === cur);
+  document.getElementById('usina-notas-band').textContent = 'Bloco de anotações — ' + u.nome;
+  usinaNotas.value = lerNotas(notasKey(cur));
+  usinaNotasSt.textContent = '';
+}
+usinaNotas.addEventListener('input', () => {
+  const ok = gravarNotas(notasKey(cur), usinaNotas.value);
+  usinaNotasSt.textContent = ok ? 'Anotações gravadas às ' + hora(Date.now()) + '.' : 'Não foi possível gravar neste navegador.';
+});
+document.getElementById('usina-notas-clear').addEventListener('click', () => {
+  usinaNotas.value = '';
+  gravarNotas(notasKey(cur), '');
+  usinaNotasSt.textContent = 'Anotações limpas.';
+});
+
+// inicialização
+boot();
+</script>
+<style id="slide-css">
+  .sl{width:1920px;height:1080px;background:#FFFFFF;color:#272833;font-family:'Vale Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;box-sizing:border-box;padding:26px 34px;display:flex;flex-direction:column;gap:14px;overflow:hidden;position:relative}
+  .sl *{box-sizing:border-box}
+  .sl .s-top{background:#007E7A;color:#fff;height:78px;border-radius:6px;display:flex;align-items:center;justify-content:space-between;padding:0 26px;flex:0 0 auto}
+  .sl .s-top h1{margin:0;font-size:34px;letter-spacing:.3px}
+  .sl .s-top .s-date{font-size:20px}
+  .sl .s-kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;flex:0 0 auto}
+  .sl .k{border:2px solid #E6E7E8;border-radius:8px;padding:10px 14px;background:#F7F7F7}
+  .sl .k.o{background:#E6F2F1}
+  .sl .k.c{background:#F7F7F7}
+  .sl .k.r{background:#FCE4E4;border-color:#FF0000}
+  .sl .k span{display:block;font-size:14px;text-transform:uppercase;letter-spacing:.3px}
+  .sl .k strong{display:block;font-size:34px;margin-top:4px;font-variant-numeric:tabular-nums}
+  .sl .k em{font-style:normal;font-size:14px}
+  .sl .s-grid{flex:1 1 auto;min-height:0;overflow:hidden}
+  .sl table{border-collapse:collapse;width:100%;font-size:14px}
+  .sl th,.sl td{border:1px solid #E6E7E8;padding:3px 5px;white-space:nowrap;text-align:center;color:#272833}
+  .sl .s-grid table{font-size:18px}
+  .sl .s-grid tbody tr:not(.grp) td{padding:8px 6px}
+  .sl .s-grid.compact table{font-size:16px}
+  .sl .s-grid.compact tbody tr:not(.grp) td{padding:4px 5px}
+  .sl .s-grid.tight table{font-size:13px}
+  .sl .s-grid.tight tbody tr:not(.grp) td{padding:2px 4px}
+  .sl .s-grid th,.sl .s-grid td{padding:6px 6px}
+  .sl .s-grid thead th{font-size:15px}
+  .sl thead th{background:#007E7A;color:#fff;font-size:13px}
+  .sl .grp td{font-weight:700;padding:4px;height:auto}
+  .sl .grp.g td{background:#00B050}
+  .sl .grp.r td{background:#FF0000;color:#fff}
+  .sl .ac.g{background:#00B050;font-weight:700}
+  .sl .ac.rk{background:#FF0000;color:#fff;font-weight:700}
+  .sl tr.nao td{background:#FCE4E4}
+  .sl tr.nao td.pflag{background:#FF0000;color:#fff;font-weight:700}
+  .sl .taxa{background:#E6F2F1;font-weight:700}
+  .sl .obs{text-align:left;max-width:300px;overflow:hidden;text-overflow:ellipsis}
+  .sl .s-bottom{display:grid;grid-template-columns:1.6fr 1fr 0.9fr;gap:14px;flex:0 0 auto}
+  .sl .s-bottom h3{margin:0 0 4px;font-size:18px;background:#E6F2F1;padding:4px 8px;text-align:center;color:#272833}
+  .sl .s-bottom table{font-size:16px}
+  .sl .s-bottom th{font-size:15px}
+  .sl tr.o th,.sl tr.o td{background:#E6F2F1;font-weight:700}
+  .sl tr.c th,.sl tr.c td{background:#F7F7F7;font-weight:700}
+  .sl .s-foot{font-size:15px;color:#333;flex:0 0 auto}
+  .sl .s-notas{border:2px solid #E6E7E8;border-radius:8px;padding:8px 12px;display:flex;flex-direction:column;overflow:hidden;background:#FFFFFF;min-width:0}
+  .sl .s-notas h3{margin:0 0 6px;font-size:15px;background:#E6F2F1;padding:4px 8px;text-align:center;color:#272833}
+  .sl .s-nt{font-size:17px;line-height:1.35;white-space:pre-wrap;overflow:hidden;color:#272833}
+</style>
+<script>
+if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) { navigator.serviceWorker.register('sw.js').catch(function(){}); }
+</script>
+</body>
+</html>
